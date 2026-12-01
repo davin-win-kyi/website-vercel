@@ -26,6 +26,11 @@
       "source": "/media/lifting-poster.png",
       "destination": "/media/lifting-bench-press-poster.jpg",
       "permanent": true
+    },
+    {
+      "source": "/DavinWinKyi_CV.pdf",
+      "destination": "/CV.pdf",
+      "permanent": true
     }
   ],
   "headers": [
