@@ -171,7 +171,7 @@ const SITEMAP_PAGES: SitemapPage[] = [
       "public/media/food-poster.jpg",
       "public/media/snowboarding-poster.jpg",
       "public/media/boxing-poster.jpg",
-      "public/media/lifting-bench-press-poster.jpg",
+      "public/media/lifting.jpg",
     ],
   },
   {

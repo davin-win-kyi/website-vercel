@@ -56,7 +56,7 @@ const hobbies: Hobby[] = [
   {
     name: "Lifting",
     video: "/media/lifting.mp4",
-    poster: "/media/lifting-bench-press-poster.jpg",
+    poster: "/media/lifting.jpg",
     blurb:
       "Pushing to new limits gives me the motivation to continually grow and help others with their gains as well!",
     videoFit: "contain",

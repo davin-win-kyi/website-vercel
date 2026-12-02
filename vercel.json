@@ -24,7 +24,12 @@
     },
     {
       "source": "/media/lifting-poster.png",
-      "destination": "/media/lifting-bench-press-poster.jpg",
+      "destination": "/media/lifting.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/media/lifting-bench-press-poster.jpg",
+      "destination": "/media/lifting.jpg",
       "permanent": true
     },
     {
