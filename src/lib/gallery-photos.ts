@@ -70,4 +70,6 @@ export const photos: Photo[] = [
   { id: "headband-light-selfie", width: 633, height: 800, caption: "Lights on, somebody's home.", alt: "Smiling selfie of Davin Win Kyi wearing a light-up headband" },
   { id: "giant-duck-festival", width: 800, height: 622, caption: "Duck, duck, giant duck.", alt: "Davin Win Kyi standing next to a giant yellow duck statue at a night festival" },
   { id: "tokyo-welcome-mural", width: 596, height: 800, caption: "Tokyo, I have arrived.", alt: "Davin Win Kyi posing by a Welcome to Tokyo mural in an airport hallway" },
+  { id: "double-biceps-flex", width: 600, height: 800, caption: "Empty room, full flex.", alt: "A smiling person flexing both arms in a double biceps pose in an empty room, wearing a black tank top, gray sweatpants and green slides" },
+  { id: "one-arm-flex", width: 600, height: 800, caption: "Flex check: passed.", alt: "A person flexing one arm with a confident smirk in an empty room, wearing a black tank top and gray sweatpants" },
 ];
