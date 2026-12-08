@@ -17,16 +17,24 @@ export const PERSON_ID = `${SITE_URL}/#person`;
 export const HOME_PORTRAIT_ALT = `Portrait of ${FULL_NAME} smiling, wearing a headlamp and a navy T-shirt, in front of trees at night`;
 export const ABOUT_PORTRAIT_ALT = `${FULL_NAME} wearing a mixed-reality headset in front of a graffiti wall`;
 
-// A photo's entry in structured data: Davin Win Kyi took or made it (as confirmed) and is credited
-// for it, which Google Images can show with the photo. `path` is the photo's address on the site,
-// as an image import gives it; Google matches the entry to the photo by it, and only on a page
-// that shows the photo. `caption` is the photo's visible caption, if it has one.
+// The section of the contact page with the terms for using the site's photos.
+export const PHOTO_TERMS_ID = "photos";
+
+// A photo's entry in structured data: Davin Win Kyi took or made it (as confirmed), is credited
+// for it and holds its copyright, which Google Images can show with the photo. Its license is the
+// terms on the contact page (all rights reserved), and the contact page is where to ask to use
+// it. `path` is the photo's address on the site, as an image import gives it; Google matches the
+// entry to the photo by it, and only on a page that shows the photo. `caption` is the photo's
+// visible caption, if it has one.
 export function creditedPhoto(path: string, description: string, caption?: string) {
   return {
     "@type": "ImageObject",
     contentUrl: SITE_URL + path,
     creator: { "@type": "Person", "@id": PERSON_ID, name: FULL_NAME },
     creditText: FULL_NAME,
+    copyrightNotice: `© ${FULL_NAME}`,
+    license: `${SITE_URL}/contact#${PHOTO_TERMS_ID}`,
+    acquireLicensePage: `${SITE_URL}/contact`,
     description,
     ...(caption ? { caption } : {}),
   };

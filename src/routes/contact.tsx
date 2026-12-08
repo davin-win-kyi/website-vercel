@@ -3,7 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Github, Linkedin, GraduationCap, Send } from "lucide-react";
 import { z } from "zod";
 import { EMAIL } from "@/lib/links";
-import { SITE_URL } from "@/lib/site";
+import { PHOTO_TERMS_ID, SITE_URL } from "@/lib/site";
 
 export const Route = createFileRoute("/contact")({
   head: () => ({
@@ -180,6 +180,18 @@ function Contact() {
             );
           })}
         </div>
+      </div>
+
+      {/* The terms for using the site's photos. Every photo's structured data links here as its
+          license, and to this page as the place to ask to use it (creditedPhoto in site.ts). */}
+      <div id={PHOTO_TERMS_ID} className="mt-16 border-t border-border pt-10">
+        <h2 className="text-sm font-bold uppercase tracking-widest text-muted-foreground">
+          Using my photos
+        </h2>
+        <p className="mt-5 text-base leading-relaxed text-muted-foreground">
+          The photos on this site are © Davin Win Kyi, all rights reserved. To use one, please ask
+          first: send me a message above, saying which photo and how you'd like to use it.
+        </p>
       </div>
     </div>
   );
