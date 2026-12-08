@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Music, Pause, Play, Shuffle, X } from "lucide-react";
 import { PERSON_ID, SITE_URL, creditedPhoto } from "@/lib/site";
 import { type Photo, photos } from "@/lib/gallery-photos";
@@ -36,14 +36,103 @@ const fulls = import.meta.glob<string>("/src/assets/gallery/full/*.jpg", {
   import: "default",
 });
 
-// Fisher–Yates shuffle, so every order is equally likely.
-function shuffled<T>(items: T[]): T[] {
-  const result = [...items];
-  for (let i = result.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [result[i], result[j]] = [result[j], result[i]];
+// A photo as the ordering code sees it: its part of the gallery, its set if it has one, and its
+// shape (width over height), which decides how wide it is on its row.
+type Entry = { id: string; part: string; set?: string; ratio: number };
+type RowSizes = { width: number; row: number; gap: number };
+
+// SHUFFLE_SCRIPT runs the source text of the next three functions, so they use nothing from
+// outside themselves.
+
+// Each part's photos in a random order (in list order when `random` is false). Photos that share
+// a `set` stay together, in list order, and move as one.
+function shuffleParts(entries: Entry[], parts: string[], random: boolean): Entry[] {
+  return parts.flatMap((part) => {
+    const blocks: Entry[][] = [];
+    const sets = new Map<string, Entry[]>();
+    for (const entry of entries) {
+      if (entry.part !== part) continue;
+      const set = entry.set ? sets.get(entry.set) : undefined;
+      if (set) {
+        set.push(entry);
+      } else {
+        blocks.push([entry]);
+        if (entry.set) sets.set(entry.set, blocks[blocks.length - 1]);
+      }
+    }
+    // Fisher–Yates shuffle, so every order is equally likely.
+    for (let i = random ? blocks.length - 1 : 0; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+    }
+    return blocks.flat();
+  });
+}
+
+// The photo list's width, row height and gap between photos, in pixels.
+function rowSizes(list: HTMLElement): RowSizes {
+  const style = getComputedStyle(list);
+  const row = style.getPropertyValue("--row").trim();
+  const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+  return {
+    width: list.getBoundingClientRect().width,
+    row: parseFloat(row) * (row.endsWith("rem") ? rem : 1),
+    gap: parseFloat(style.columnGap) || 0,
+  };
+}
+
+// Moves each set to a spot in its part where its photos take up as few rows as they can (one,
+// when they fit), so they sit side by side. It wraps photos the way the list does: a photo joins
+// the current row if it (the row height times its shape) and the gap before it still fit, and
+// starts a new row if not. A set that already takes up that few rows stays where it is.
+function placeSets(entries: Entry[], { width, row, gap }: RowSizes): Entry[] {
+  // A set's photos in different parts are placed as separate sets, each in its own part.
+  const sets = new Map<string, Entry>();
+  for (const e of entries) {
+    if (e.set) sets.set(`${e.part} ${e.set}`, e);
   }
-  return result;
+  let order = entries;
+  for (const { part, set } of sets.values()) {
+    const inSet = (e: Entry) => e.part === part && e.set === set;
+    const members = order.filter(inSet);
+    const others = order.filter((e) => !inSet(e));
+    // How full the current row is before each of the other photos, and after the last one.
+    const fill = [0];
+    for (const e of others) {
+      const used = fill[fill.length - 1];
+      const w = row * e.ratio;
+      fill.push(used > 0 && used + gap + w <= width ? used + gap + w : w);
+    }
+    // How many rows the set takes up if it starts on a row that's `used` pixels full. It keeps a
+    // pixel to spare, so the browser's rounding can't split the set.
+    const rowsTaken = (used: number) => {
+      let rows = 1;
+      members.forEach((e, i) => {
+        const w = row * e.ratio;
+        if (used > 0 && used + gap + w > width - 1) {
+          if (i > 0) rows++;
+          used = w;
+        } else {
+          used = used > 0 ? used + gap + w : w;
+        }
+      });
+      return rows;
+    };
+    // The set can go anywhere among the other photos of its part.
+    const first = others.findIndex((e) => e.part === part);
+    if (first < 0) continue;
+    let last = first;
+    while (last < others.length && others[last].part === part) last++;
+    const spots = Array.from({ length: last - first + 1 }, (_, i) => first + i);
+    const fewest = Math.min(...spots.map((k) => rowsTaken(fill[k])));
+    const now = order.indexOf(members[0]);
+    const together = members.every((e, i) => order[now + i] === e);
+    if (together && now >= first && now <= last && rowsTaken(fill[now]) === fewest) continue;
+    const best = spots.filter((k) => rowsTaken(fill[k]) === fewest);
+    const k = best[Math.floor(Math.random() * best.length)];
+    order = [...others.slice(0, k), ...members, ...others.slice(k)];
+  }
+  return order;
 }
 
 // The parts of the gallery, in page order: the `top` photos by number, then the other group
@@ -62,44 +151,57 @@ declare global {
   }
 }
 
-// This visit's order: each part shuffled. On a page rendered ahead of time, SHUFFLE_SCRIPT has
-// already shuffled the photos in place, and the app keeps that order so nothing moves when it
-// starts. Rendering ahead of time itself keeps the list's order.
+const entryOf = (p: Photo): Entry => ({
+  id: p.id,
+  part: partOf(p),
+  set: p.set,
+  ratio: p.width / p.height,
+});
+const photoById = new Map(photos.map((p) => [p.id, p]));
+const photosIn = (ids: string[]) => ids.flatMap((id) => photoById.get(id) ?? []);
+
+// This visit's order: each part shuffled, with sets kept together. On a page rendered ahead of
+// time, SHUFFLE_SCRIPT has already shuffled the photos in place and placed the sets, and the app
+// keeps that order so nothing moves when it starts. Rendering ahead of time itself keeps the
+// list's order.
 function pickOrder(): Photo[] {
   const chosen = typeof window === "undefined" ? undefined : window.__galleryOrder;
   if (chosen) {
-    const byId = new Map(photos.map((p) => [p.id, p]));
-    const order = chosen.flatMap((id) => byId.get(id) ?? []);
+    const order = photosIn(chosen);
     if (order.length === photos.length) return order;
   }
-  const shuffle = import.meta.env.SSR ? <T,>(items: T[]) => items : shuffled;
-  return PARTS.flatMap((part) => shuffle(photos.filter((p) => partOf(p) === part)));
+  const order = shuffleParts(photos.map(entryOf), PARTS, !import.meta.env.SSR);
+  return photosIn(order.map((e) => e.id));
 }
 
 // Runs on a page rendered ahead of time as soon as the browser has read the photo list, before
-// the photos are shown: shuffles each part of the list in place (as pickOrder does), updates
-// which photos load first, and leaves the order for the app.
+// the photos are shown: shuffles each part of the list in place and places the sets for the
+// list's width (as the app does), updates which photos load first, and leaves the order for the
+// app.
 const SHUFFLE_SCRIPT = `(() => {
+  const shuffleParts = ${shuffleParts.toString()};
+  const rowSizes = ${rowSizes.toString()};
+  const placeSets = ${placeSets.toString()};
   const list = document.currentScript.previousElementSibling;
-  const parts = new Map();
-  for (const item of list.children) {
-    parts.set(item.dataset.part, [...(parts.get(item.dataset.part) || []), item]);
-  }
-  const order = [];
-  for (const part of parts.values()) {
-    for (let i = part.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [part[i], part[j]] = [part[j], part[i]];
-    }
-    order.push(...part);
-  }
-  order.forEach((item, i) => {
+  const items = new Map([...list.children].map((item) => [item.dataset.id, item]));
+  const entries = [...items.values()].map((item) => {
+    const img = item.querySelector("img");
+    return {
+      id: item.dataset.id,
+      part: item.dataset.part,
+      set: item.dataset.set,
+      ratio: img.getAttribute("width") / img.getAttribute("height"),
+    };
+  });
+  const order = placeSets(shuffleParts(entries, ${JSON.stringify(PARTS)}, true), rowSizes(list));
+  order.forEach(({ id }, i) => {
+    const item = items.get(id);
     list.append(item);
     const img = item.querySelector("img");
     img.loading = i < ${LOAD_FIRST} ? "eager" : "lazy";
     img.fetchPriority = i === 0 ? "high" : "auto";
   });
-  window.__galleryOrder = order.map((item) => item.dataset.id);
+  window.__galleryOrder = order.map(({ id }) => id);
 })();`;
 
 const thumbSrc = (p: Photo) => thumbs[`/src/assets/gallery/thumb/${p.id}.jpg`];
@@ -312,10 +414,25 @@ function GalleryMusic() {
 }
 
 function Gallery() {
-  const [order] = useState(pickOrder);
+  const [order, setOrder] = useState(pickOrder);
   const [current, setCurrent] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
   const touchX = useRef<number | null>(null);
+
+  // Before the photos are first shown, move each set to where its photos fit on one row at this
+  // width (or on as few rows as they can). On a page rendered ahead of time, SHUFFLE_SCRIPT has
+  // done this already, so nothing moves.
+  useLayoutEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    const sizes = rowSizes(list);
+    setOrder((order) => {
+      const placed = placeSets(order.map(entryOf), sizes);
+      const moved = placed.some((e, i) => e.id !== order[i].id);
+      return moved ? photosIn(placed.map((e) => e.id)) : order;
+    });
+  }, []);
 
   // The shuffled order from a page rendered ahead of time is used once; coming back to the
   // gallery later in the same visit shuffles again.
@@ -364,7 +481,10 @@ function Gallery() {
 
       {/* Rows of photos at their natural shapes, each with its caption underneath: each grows in
           proportion to its width. */}
-      <ul className="mt-10 flex list-none flex-wrap gap-x-2 gap-y-4 p-0 [--row:11rem] after:grow-[999] after:content-[''] sm:[--row:14rem] lg:[--row:17rem]">
+      <ul
+        ref={listRef}
+        className="mt-10 flex list-none flex-wrap gap-x-2 gap-y-4 p-0 [--row:11rem] after:grow-[999] after:content-[''] sm:[--row:14rem] lg:[--row:17rem]"
+      >
         {order.map((p, i) => {
           const ratio = p.width / p.height;
           return (
@@ -372,6 +492,7 @@ function Gallery() {
               key={p.id}
               data-id={p.id}
               data-part={partOf(p)}
+              data-set={p.set}
               className="min-w-0"
               style={{ flexGrow: ratio, flexBasis: `calc(var(--row) * ${ratio})` }}
             >

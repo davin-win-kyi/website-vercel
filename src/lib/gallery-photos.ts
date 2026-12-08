@@ -4,12 +4,15 @@
 
 // `top` puts a photo near the top of the page: the photos marked 1 (graduation) come first, then
 // 2 (the football game), then 3 (other favorites). `group` marks photos with two or more people,
-// which come next, before the rest. `caption` appears under the photo, on the page and in the
-// viewer; `alt` describes what's in it for screen readers and search engines.
+// which come next, before the rest. `set` keeps photos together: photos with the same set (and
+// the same part) show next to each other in list order, on one row when they fit. `caption`
+// appears under the photo, on the page and in the viewer; `alt` describes what's in it for screen
+// readers and search engines.
 export type Photo = {
   id: string;
   group?: boolean;
   top?: 1 | 2 | 3;
+  set?: string;
   width: number;
   height: number;
   caption: string;
@@ -70,7 +73,7 @@ export const photos: Photo[] = [
   { id: "headband-light-selfie", width: 633, height: 800, caption: "Lights on, somebody's home.", alt: "Smiling selfie of Davin Win Kyi wearing a light-up headband" },
   { id: "giant-duck-festival", width: 800, height: 622, caption: "Duck, duck, giant duck.", alt: "Davin Win Kyi standing next to a giant yellow duck statue at a night festival" },
   { id: "tokyo-welcome-mural", width: 596, height: 800, caption: "Tokyo, I have arrived.", alt: "Davin Win Kyi posing by a Welcome to Tokyo mural in an airport hallway" },
-  { id: "one-arm-flex", width: 600, height: 800, caption: "Flex check: passed.", alt: "A person flexing one arm with a confident smirk in an empty room, wearing a black tank top, gray sweatpants and green slides" },
-  { id: "double-biceps-flex", width: 600, height: 800, caption: "Empty room, full flex.", alt: "A smiling person flexing both arms in a double biceps pose in an empty room, wearing a black tank top, gray sweatpants and green slides" },
-  { id: "double-biceps-close-up", width: 800, height: 600, caption: "Gun show, front-row seats.", alt: "Close-up of a person grinning and flexing both arms in a black tank top against a gray wall" },
+  { id: "one-arm-flex", set: "tank-top", width: 600, height: 800, caption: "Flex check: passed.", alt: "Davin Win Kyi flexing one arm with a confident smirk in an empty room, wearing a black tank top, gray sweatpants and green slides" },
+  { id: "double-biceps-flex", set: "tank-top", width: 600, height: 800, caption: "Empty room, full flex.", alt: "Davin Win Kyi smiling and flexing both arms in a double biceps pose in an empty room, wearing a black tank top, gray sweatpants and green slides" },
+  { id: "double-biceps-close-up", set: "tank-top", width: 800, height: 600, caption: "Gun show, front-row seats.", alt: "Close-up of Davin Win Kyi grinning and flexing both arms in a black tank top against a gray wall" },
 ];
