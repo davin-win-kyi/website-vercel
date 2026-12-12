@@ -6,51 +6,27 @@ import {
   Github,
   Linkedin,
 } from "lucide-react";
+// The portrait's file is built to its permanent address, /images/davin-win-kyi.jpg (vite.config.ts).
 import profilePhoto from "@/assets/davin-win-kyi.jpg";
-import { CV_URL, RESUME_URL } from "@/lib/links";
-import { FULL_NAME, HOME_PORTRAIT_ALT, SITE_URL, creditedPhoto, personData } from "@/lib/site";
+import { StructuredData } from "@/components/StructuredData";
+import { CV_URL, PROFILES, RESUME_URL } from "@/lib/links";
+import { type PageInfo, pageHead } from "@/lib/seo";
+import { FULL_NAME, HOME_PORTRAIT_ALT } from "@/lib/site";
 import { useTypewriter } from "@/hooks/useTypewriter";
 
+// The page's title and description, for search results and link previews, and its main image,
+// the portrait.
+const PAGE: PageInfo = {
+  title: `${FULL_NAME} — CS Researcher at the University of Washington`,
+  description: `${FULL_NAME} is a graduate Computer Science student at the University of Washington working on AR, accessibility, and machine learning.`,
+  image: { src: profilePhoto, alt: HOME_PORTRAIT_ALT },
+};
+
+// In structured data this is the profile page of Davin Win Kyi, named for them.
+const PROFILE = { name: FULL_NAME };
+
 export const Route = createFileRoute("/")({
-  head: () => ({
-    // The title (and the title link previews show) is the full name; the description keeps the
-    // short one, so the page names both.
-    meta: [
-      { title: FULL_NAME },
-      {
-        name: "description",
-        content:
-          "Davin Kyi is a graduate Computer Science student at the University of Washington working on AR, accessibility, and machine learning.",
-      },
-      { property: "og:title", content: FULL_NAME },
-      { name: "twitter:title", content: FULL_NAME },
-      {
-        property: "og:description",
-        content: "CS researcher at the University of Washington.",
-      },
-      // A profile page: the page is about one person, Davin Win Kyi (described in full here, as on
-      // every page), shown in the portrait, which is the page's main image and is credited.
-      {
-        "script:ld+json": {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "ProfilePage",
-              url: `${SITE_URL}/`,
-              name: FULL_NAME,
-              mainEntity: personData([SITE_URL + profilePhoto]),
-              primaryImageOfPage: { "@id": `${SITE_URL}/#portrait` },
-            },
-            {
-              "@id": `${SITE_URL}/#portrait`,
-              ...creditedPhoto(profilePhoto, HOME_PORTRAIT_ALT),
-            },
-          ],
-        },
-      },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/` }],
-  }),
+  head: () => pageHead(PAGE),
   component: Index,
 });
 
@@ -142,7 +118,7 @@ function Index() {
 
           <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
             <a
-              href="https://scholar.google.com/citations?user=oS2UUosAAAAJ&hl=en"
+              href={PROFILES.scholar.href}
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-muted-foreground transition-colors hover:text-primary"
@@ -151,7 +127,7 @@ function Index() {
             </a>
 
             <a
-              href="https://www.linkedin.com/in/davin-kyi/"
+              href={PROFILES.linkedin.href}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-primary"
@@ -161,7 +137,7 @@ function Index() {
             </a>
 
             <a
-              href="https://github.com/davin-win-kyi"
+              href={PROFILES.github.href}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-medium text-muted-foreground transition-colors hover:text-primary"
@@ -172,6 +148,7 @@ function Index() {
           </div>
         </div>
       </div>
+      <StructuredData type="ProfilePage" page={PAGE} mainImage={PAGE.image} properties={PROFILE} />
     </section>
   );
 }

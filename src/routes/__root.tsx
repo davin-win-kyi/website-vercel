@@ -10,8 +10,7 @@ import { useEffect } from "react";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
-import portrait from "@/assets/davin-win-kyi.jpg";
-import { SITE_URL } from "@/lib/site";
+import { rootHead } from "@/lib/seo";
 
 
 function NotFoundComponent() {
@@ -78,29 +77,21 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Davin Kyi" },
-      {
-        name: "description",
-        content:
-          "Davin Kyi — M.S. Computer Science & Engineering student at the University of Washington researching AR, accessibility, and machine learning.",
-      },
-      { name: "author", content: "Davin Kyi" },
-      { property: "og:title", content: "Davin Kyi" },
-      { property: "og:description", content: "M.S. Computer Science & Engineering student at the University of Washington researching AR, accessibility, and machine learning." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-      { name: "twitter:title", content: "Davin Kyi" },
-      { name: "twitter:description", content: "M.S. Computer Science & Engineering student at the University of Washington researching AR, accessibility, and machine learning." },
-      // The portrait, which Google can show beside the site in search results.
-      { property: "og:image", content: SITE_URL + portrait },
-      { name: "twitter:image", content: SITE_URL + portrait },
-    ],
-    // Each page names its own canonical address; one here would be added to every page as well.
-  }),
+  // Every page's canonical address and default tags (see rootHead). The page shown is the last
+  // route matched; when no page matched, only this root route did, and there's no address to give.
+  head: ({ matches }) => {
+    const { meta, links } = rootHead(
+      matches.length > 1 ? matches[matches.length - 1].pathname : undefined,
+    );
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        ...meta,
+      ],
+      links,
+    };
+  },
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
   errorComponent: ErrorComponent,

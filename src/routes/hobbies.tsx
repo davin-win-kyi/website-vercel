@@ -1,24 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useRef } from "react";
-import { SITE_URL } from "@/lib/site";
+import { StructuredData } from "@/components/StructuredData";
+import { type PageInfo, pageHead } from "@/lib/seo";
+import { FULL_NAME } from "@/lib/site";
+
+// The page's title and description, for search results and link previews.
+const PAGE: PageInfo = {
+  title: `Hobbies — ${FULL_NAME}`,
+  description: `Outside of research, ${FULL_NAME} enjoys food challenges, snowboarding, boxing, and lifting.`,
+};
 
 export const Route = createFileRoute("/hobbies")({
-  head: () => ({
-    meta: [
-      { title: "Hobbies — Davin Win Kyi" },
-      {
-        name: "description",
-        content:
-          "Outside of research, Davin Win Kyi enjoys food challenges, snowboarding, boxing, and lifting.",
-      },
-      { property: "og:title", content: "Hobbies — Davin Win Kyi" },
-      {
-        property: "og:description",
-        content: "Food challenges, snowboarding, boxing, and lifting.",
-      },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/hobbies` }],
-  }),
+  head: () => pageHead(PAGE),
   component: Hobbies,
 });
 
@@ -170,6 +163,7 @@ function Hobbies() {
           </li>
         ))}
       </ul>
+      <StructuredData type="WebPage" page={PAGE} />
     </div>
   );
 }

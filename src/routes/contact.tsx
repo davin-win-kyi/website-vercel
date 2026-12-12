@@ -2,45 +2,28 @@ import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Mail, Github, Linkedin, GraduationCap, Send } from "lucide-react";
 import { z } from "zod";
-import { EMAIL } from "@/lib/links";
-import { PHOTO_TERMS_ID, SITE_URL } from "@/lib/site";
+import { EMAIL, PROFILES } from "@/lib/links";
+import { StructuredData } from "@/components/StructuredData";
+import { type PageInfo, pageHead } from "@/lib/seo";
+import { FULL_NAME, PHOTO_TERMS_ID } from "@/lib/site";
+
+// The page's title and description, for search results and link previews.
+const PAGE: PageInfo = {
+  title: `Contact — ${FULL_NAME}`,
+  description: `Get in touch with ${FULL_NAME} by email or on LinkedIn, GitHub, and Google Scholar.`,
+};
 
 export const Route = createFileRoute("/contact")({
-  head: () => ({
-    meta: [
-      { title: "Contact — Davin Win Kyi" },
-      {
-        name: "description",
-        content: "Get in touch with Davin Win Kyi by email or on LinkedIn, GitHub, and Google Scholar.",
-      },
-      { property: "og:title", content: "Contact — Davin Win Kyi" },
-      { property: "og:description", content: "Get in touch with Davin Win Kyi." },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/contact` }],
-  }),
+  head: () => pageHead(PAGE),
   component: Contact,
 });
 
+// Where to reach Davin Win Kyi directly. The profiles come from links.ts, like every link to them.
 const channels = [
   { label: "Email", value: EMAIL, href: `mailto:${EMAIL}`, icon: Mail },
-  {
-    label: "LinkedIn",
-    value: "in/davin-kyi",
-    href: "https://www.linkedin.com/in/davin-kyi/",
-    icon: Linkedin,
-  },
-  {
-    label: "GitHub",
-    value: "davin-win-kyi",
-    href: "https://github.com/davin-win-kyi",
-    icon: Github,
-  },
-  {
-    label: "Google Scholar",
-    value: "Davin Win Kyi",
-    href: "https://scholar.google.com/citations?user=oS2UUosAAAAJ&hl=en",
-    icon: GraduationCap,
-  },
+  { ...PROFILES.linkedin, value: PROFILES.linkedin.handle, icon: Linkedin },
+  { ...PROFILES.github, value: PROFILES.github.handle, icon: Github },
+  { ...PROFILES.scholar, value: PROFILES.scholar.handle, icon: GraduationCap },
 ];
 
 const contactSchema = z.object({
@@ -193,6 +176,7 @@ function Contact() {
           first: send me a message above, saying which photo and how you'd like to use it.
         </p>
       </div>
+      <StructuredData type="ContactPage" page={PAGE} />
     </div>
   );
 }

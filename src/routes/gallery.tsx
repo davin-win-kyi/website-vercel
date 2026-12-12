@@ -1,27 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Music, Pause, Play, Shuffle, X } from "lucide-react";
-import { PERSON_ID, SITE_URL, creditedPhoto } from "@/lib/site";
+import { StructuredData } from "@/components/StructuredData";
+import { type PageInfo, pageHead } from "@/lib/seo";
+import { FULL_NAME, creditedPhoto } from "@/lib/site";
 import { type Photo, photos } from "@/lib/gallery-photos";
 // The page's preview image: graduation day with parents, the photo that leads the gallery.
 import previewPhoto from "@/assets/gallery/full/graduation-roses.jpg";
 
+// The page's title and description, for search results and link previews, and the photo link
+// previews show.
+const PAGE: PageInfo = {
+  title: `Gallery — ${FULL_NAME}`,
+  description: `Photos of ${FULL_NAME} with friends, on trips, and everything in between.`,
+  image: {
+    src: previewPhoto,
+    alt: `${FULL_NAME} with parents on graduation day, holding red roses in a graduation gown`,
+  },
+};
+
 export const Route = createFileRoute("/gallery")({
-  head: () => ({
-    meta: [
-      { title: "Gallery — Davin Win Kyi" },
-      {
-        name: "description",
-        content:
-          "Photos of Davin Win Kyi with friends, on trips, and everything in between.",
-      },
-      { property: "og:title", content: "Gallery — Davin Win Kyi" },
-      { property: "og:description", content: "Photos of Davin Win Kyi with friends, on trips, and everything in between." },
-      { property: "og:image", content: SITE_URL + previewPhoto },
-      { name: "twitter:image", content: SITE_URL + previewPhoto },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/gallery` }],
-  }),
+  head: () => pageHead(PAGE),
   component: Gallery,
 });
 
@@ -207,21 +206,15 @@ const SHUFFLE_SCRIPT = `(() => {
 const thumbSrc = (p: Photo) => thumbs[`/src/assets/gallery/thumb/${p.id}.jpg`];
 const fullSrc = (p: Photo) => fulls[`/src/assets/gallery/full/${p.id}.jpg`];
 
-// Structured data: this page is a gallery of photos of Davin Win Kyi, listing every photo in both
-// of its sizes (the preview on the page, the full size in the viewer), each with its description,
-// its caption, and who made and is credited for it. "<" is written as an escape so
-// nothing in the text can end the script tag early.
-const galleryData = JSON.stringify({
-  "@context": "https://schema.org",
-  "@type": "ImageGallery",
-  url: `${SITE_URL}/gallery`,
-  name: "Gallery — Davin Win Kyi",
-  about: { "@id": PERSON_ID },
+// Structured data: this page is a gallery of photos of Davin Win Kyi, listing every photo in the
+// photo list in both of its sizes (the preview on the page, the full size in the viewer), each with
+// its description, its caption, and who made and is credited for it.
+const GALLERY = {
   image: photos.flatMap((p) => [
     creditedPhoto(thumbSrc(p), p.alt, p.caption),
     creditedPhoto(fullSrc(p), p.alt, p.caption),
   ]),
-}).replace(/</g, "\\u003c");
+};
 
 // "Tokyo Night Story", a 1980s city pop mix from the Vintage J-Pop Station YouTube channel.
 const MUSIC_VIDEO_ID = "794-o1fb8no";
@@ -597,7 +590,7 @@ function Gallery() {
         )}
       </dialog>
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: galleryData }} />
+      <StructuredData type="ImageGallery" page={PAGE} properties={GALLERY} />
     </div>
   );
 }

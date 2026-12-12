@@ -9,61 +9,21 @@ import dubLogo from "@/assets/dub-logo.png";
 import capitalOneLogo from "@/assets/capitalone-logo.png";
 import ansysLogo from "@/assets/ansys-logo.png";
 import pennymacLogo from "@/assets/pennymac-logo.png";
+import { StructuredData } from "@/components/StructuredData";
 import { RESUME_URL } from "@/lib/links";
-import {
-  ABOUT_PORTRAIT_ALT,
-  FULL_NAME,
-  PERSON_ID,
-  SHORT_NAME,
-  SITE_URL,
-  creditedPhoto,
-} from "@/lib/site";
+import { type PageInfo, pageHead } from "@/lib/seo";
+import { ABOUT_PORTRAIT_ALT, FULL_NAME } from "@/lib/site";
+
+// The page's title and description, for search results and link previews, and its main image,
+// the portrait.
+const PAGE: PageInfo = {
+  title: `About — ${FULL_NAME}`,
+  description: `${FULL_NAME}'s education at the University of Washington and experience at the Makeability Lab, DUB Group, Amazon, and Capital One.`,
+  image: { src: portrait, alt: ABOUT_PORTRAIT_ALT },
+};
 
 export const Route = createFileRoute("/about")({
-  head: () => ({
-    meta: [
-      { title: "About — Davin Win Kyi" },
-      {
-        name: "description",
-        content:
-          "Davin Win Kyi's education at the University of Washington and experience at the Makeability Lab, DUB Group, Amazon, and Capital One.",
-      },
-      {
-        property: "og:title",
-        content: "About — Davin Win Kyi",
-      },
-      {
-        property: "og:description",
-        content: "Education and experience of Davin Win Kyi.",
-      },
-      // Marks this as the page about Davin Win Kyi, with the portrait as its main photo, and
-      // credits the portrait.
-      {
-        "script:ld+json": {
-          "@context": "https://schema.org",
-          "@graph": [
-            {
-              "@type": "ProfilePage",
-              url: `${SITE_URL}/about`,
-              name: "About — Davin Win Kyi",
-              mainEntity: {
-                "@type": "Person",
-                "@id": PERSON_ID,
-                name: FULL_NAME,
-                alternateName: SHORT_NAME,
-              },
-              primaryImageOfPage: { "@id": `${SITE_URL}/about#portrait` },
-            },
-            {
-              "@id": `${SITE_URL}/about#portrait`,
-              ...creditedPhoto(portrait, ABOUT_PORTRAIT_ALT),
-            },
-          ],
-        },
-      },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/about` }],
-  }),
+  head: () => pageHead(PAGE),
   component: About,
 });
 
@@ -329,6 +289,7 @@ export default function About() {
           </section>
         </div>
       </div>
+      <StructuredData type="AboutPage" page={PAGE} mainImage={PAGE.image} />
     </div>
   );
 }

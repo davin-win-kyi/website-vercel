@@ -19,26 +19,19 @@ import targetedThumb from "@/assets/pub-thumbs/targeted-agents.png";
 import interThumb from "@/assets/pub-thumbs/intera11y.png";
 import eyeqThumb from "@/assets/pub-thumbs/eyeq.jpg";
 import pageAssistThumb from "@/assets/pub-thumbs/pageassist.png";
-import { SITE_URL } from "@/lib/site";
+import { StructuredData } from "@/components/StructuredData";
+import { PROFILES } from "@/lib/links";
+import { type PageInfo, pageHead, pageUrl, scholarlyArticle } from "@/lib/seo";
+import { FULL_NAME } from "@/lib/site";
+
+// The page's title and description, for search results and link previews.
+const PAGE: PageInfo = {
+  title: `Research Publications — ${FULL_NAME}`,
+  description: `Research publications by ${FULL_NAME} in augmented reality, accessibility, and machine learning, including PreviewAR, TranslateAR, SonoCraftAR, and TaskAudit.`,
+};
 
 export const Route = createFileRoute("/publications")({
-  head: () => ({
-    meta: [
-      { title: "Publications — Davin Win Kyi" },
-      {
-        name: "description",
-        content:
-          "Research publications by Davin Win Kyi in augmented reality, accessibility, and machine learning, including PreviewAR, TranslateAR, SonoCraftAR, and TaskAudit.",
-      },
-      { property: "og:title", content: "Publications — Davin Win Kyi" },
-      {
-        property: "og:description",
-        content:
-          "Research publications by Davin Win Kyi in augmented reality, accessibility, and machine learning.",
-      },
-    ],
-    links: [{ rel: "canonical", href: `${SITE_URL}/publications` }],
-  }),
+  head: () => pageHead(PAGE),
   component: Publications,
 });
 
@@ -283,7 +276,7 @@ const publications: Publication[] = [
       },
       {
         label: "Scholar",
-        href: "https://scholar.google.com/citations?user=oS2UUosAAAAJ&hl=en",
+        href: PROFILES.scholar.href,
       },
     ],
   },
@@ -317,11 +310,26 @@ const publications: Publication[] = [
       },
       {
         label: "Scholar",
-        href: "https://scholar.google.com/citations?user=oS2UUosAAAAJ&hl=en",
+        href: PROFILES.scholar.href,
       },
     ],
   },
 ];
+
+// Each paper's anchor on the page (from its card label, or its title), which also names it in
+// structured data.
+const paperId = (p: Publication) =>
+  (p.imageLabel ?? p.title)
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
+// Structured data: every paper above (see scholarlyArticle), so a paper added to the list is
+// described to search engines too, and the page as the collection of them.
+const PAPERS = publications.map((p) =>
+  scholarlyArticle(p, `${pageUrl("/publications")}#${paperId(p)}`),
+);
+const COLLECTION = { hasPart: PAPERS.map((paper) => ({ "@id": paper["@id"] })) };
 
 // Starts downloading a full figure so it's ready by the time the viewer opens.
 function preload(src: string) {
@@ -355,7 +363,7 @@ function Publications() {
 
       <div className="mt-12 grid gap-10 md:grid-cols-2">
         {publications.map((p, i) => (
-          <article key={p.title} className="flex flex-col">
+          <article key={p.title} id={paperId(p)} className="flex flex-col">
             {p.image && p.thumb ? (
               <button
                 type="button"
@@ -478,6 +486,7 @@ function Publications() {
           </div>
         )}
       </dialog>
+      <StructuredData type="CollectionPage" page={PAGE} properties={COLLECTION} items={PAPERS} />
     </div>
   );
 }
