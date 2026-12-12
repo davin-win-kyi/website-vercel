@@ -40,8 +40,24 @@ export function creditedPhoto(path: string, description: string, caption?: strin
   };
 }
 
-// Structured data for every page: the site and the person it's about, under both names, with the
-// portraits that show them (full addresses).
+// Davin Win Kyi in structured data, under both names: who they are, the portraits that show them
+// (full addresses), and their profiles elsewhere.
+export function personData(portraits: string[]) {
+  return {
+    "@type": "Person",
+    "@id": PERSON_ID,
+    name: FULL_NAME,
+    alternateName: SHORT_NAME,
+    url: `${SITE_URL}/`,
+    image: portraits,
+    description:
+      "Graduate Computer Science student at the University of Washington working on AR, accessibility, and machine learning.",
+    affiliation: { "@type": "CollegeOrUniversity", name: "University of Washington" },
+    sameAs: SOCIAL_LINKS.map((link) => link.href),
+  };
+}
+
+// Structured data for every page: the site and the person it's about.
 export function siteStructuredData(portraits: string[]) {
   return {
     "@context": "https://schema.org",
@@ -54,18 +70,7 @@ export function siteStructuredData(portraits: string[]) {
         alternateName: SHORT_NAME,
         about: { "@id": PERSON_ID },
       },
-      {
-        "@type": "Person",
-        "@id": PERSON_ID,
-        name: FULL_NAME,
-        alternateName: SHORT_NAME,
-        url: `${SITE_URL}/`,
-        image: portraits,
-        description:
-          "Graduate Computer Science student at the University of Washington working on AR, accessibility, and machine learning.",
-        affiliation: { "@type": "CollegeOrUniversity", name: "University of Washington" },
-        sameAs: SOCIAL_LINKS.map((link) => link.href),
-      },
+      personData(portraits),
     ],
   };
 }

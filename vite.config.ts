@@ -41,10 +41,19 @@ const PHOTO_DESCRIPTIONS = new Map<string, string>([
 // Other files keep the usual name. (vercel.json redirects the photos' older, unnamed addresses.)
 const NAME_IN_FILES = FULL_NAME.toLowerCase().replace(/\s+/g, "-");
 const NAMED_FILES = new Set(photos.flatMap((p) => galleryFiles(p.id)));
-const assetFileNames = (asset: { originalFileNames: string[] }) =>
-  asset.originalFileNames.some((name) => NAMED_FILES.has(sourcePath(name)))
+// The homepage portrait, the main photo of Davin Win Kyi, keeps one address for good,
+// /davin-win-kyi.jpg, whichever photo it is: Google ties what it knows about a photo to its
+// address, and a new address with every new photo would start that over. It sits outside
+// /assets/, whose files browsers keep for a year without checking back (vercel.json), so a new
+// photo shows right away. vercel.json sends the portrait's older addresses here.
+const HOME_PORTRAIT_FILE = `${NAME_IN_FILES}.jpg`;
+const assetFileNames = (asset: { originalFileNames: string[] }) => {
+  const sources = asset.originalFileNames.map(sourcePath);
+  if (sources.includes(HOME_PORTRAIT)) return HOME_PORTRAIT_FILE;
+  return sources.some((source) => NAMED_FILES.has(source))
     ? `assets/${NAME_IN_FILES}-[name]-[hash][extname]`
     : "assets/[name]-[hash][extname]";
+};
 
 const XMP_ID = "http://ns.adobe.com/xap/1.0/\0";
 

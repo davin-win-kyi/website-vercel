@@ -8,37 +8,28 @@ import {
 } from "lucide-react";
 import profilePhoto from "@/assets/davin-win-kyi.jpg";
 import { CV_URL, RESUME_URL } from "@/lib/links";
-import {
-  FULL_NAME,
-  HOME_PORTRAIT_ALT,
-  PERSON_ID,
-  SHORT_NAME,
-  SITE_URL,
-  creditedPhoto,
-} from "@/lib/site";
+import { FULL_NAME, HOME_PORTRAIT_ALT, SITE_URL, creditedPhoto, personData } from "@/lib/site";
 import { useTypewriter } from "@/hooks/useTypewriter";
 
 export const Route = createFileRoute("/")({
   head: () => ({
+    // The title (and the title link previews show) is the full name; the description keeps the
+    // short one, so the page names both.
     meta: [
-      {
-        title: "Davin Kyi — CS Researcher at the University of Washington",
-      },
+      { title: FULL_NAME },
       {
         name: "description",
         content:
           "Davin Kyi is a graduate Computer Science student at the University of Washington working on AR, accessibility, and machine learning.",
       },
-      {
-        property: "og:title",
-        content: "Davin Kyi",
-      },
+      { property: "og:title", content: FULL_NAME },
+      { name: "twitter:title", content: FULL_NAME },
       {
         property: "og:description",
         content: "CS researcher at the University of Washington.",
       },
-      // A profile page: the page is about one person, Davin Win Kyi, shown in the portrait, which
-      // is the page's main image and is credited. (More about the person is in index.html.)
+      // A profile page: the page is about one person, Davin Win Kyi (described in full here, as on
+      // every page), shown in the portrait, which is the page's main image and is credited.
       {
         "script:ld+json": {
           "@context": "https://schema.org",
@@ -46,13 +37,8 @@ export const Route = createFileRoute("/")({
             {
               "@type": "ProfilePage",
               url: `${SITE_URL}/`,
-              name: "Davin Kyi — CS Researcher at the University of Washington",
-              mainEntity: {
-                "@type": "Person",
-                "@id": PERSON_ID,
-                name: FULL_NAME,
-                alternateName: SHORT_NAME,
-              },
+              name: FULL_NAME,
+              mainEntity: personData([SITE_URL + profilePhoto]),
               primaryImageOfPage: { "@id": `${SITE_URL}/#portrait` },
             },
             {

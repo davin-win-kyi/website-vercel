@@ -4,7 +4,12 @@
   "redirects": [
     {
       "source": "/assets/profile_cropped-:hash([A-Za-z0-9_-]{8}).jpg",
-      "destination": "/assets/davin-win-kyi-:hash.jpg",
+      "destination": "/davin-win-kyi.jpg",
+      "permanent": true
+    },
+    {
+      "source": "/assets/davin-win-kyi-:hash([A-Za-z0-9_-]{8}).jpg",
+      "destination": "/davin-win-kyi.jpg",
       "permanent": true
     },
     {
