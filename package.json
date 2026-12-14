@@ -5,12 +5,12 @@
   "type": "module",
   "scripts": {
     "dev": "vite dev",
-    "build": "vite build",
+    "build": "vite build && node --experimental-strip-types --test \"tests/*.test.ts\"",
     "build:dev": "vite build --mode development",
     "preview": "vite preview",
     "lint": "eslint .",
-    "test": "vite build && node --test \"tests/*.test.ts\"",
-    "test:live": "node --test \"tests/live/*.test.ts\"",
+    "test": "npm run build",
+    "test:live": "node --experimental-strip-types --test \"tests/live/*.test.ts\"",
     "format": "prettier --write ."
   },
   "dependencies": {
