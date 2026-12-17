@@ -21,6 +21,7 @@ export const AFFILIATION = {
 };
 export const RESEARCH_TOPICS = [
   "Human-Computer Interaction",
+  "Human-AI Interaction",
   "Artificial Intelligence",
   "Machine Learning",
   "Augmented Reality",

@@ -48,6 +48,7 @@ const PROFILE_URLS = [
 ];
 const TOPICS = [
   "Human-Computer Interaction",
+  "Human-AI Interaction",
   "Artificial Intelligence",
   "Machine Learning",
   "Augmented Reality",
