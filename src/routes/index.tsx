@@ -47,7 +47,7 @@ function Index() {
         <div className="blob-bubbly relative aspect-square w-[min(17.5rem,100vw-2.5rem)] justify-self-center overflow-hidden border-[6px] border-secondary shadow-soft md:w-78 lg:w-80 lg:border-8 xl:w-96">
           {/* The photo file shows more around the face than the bubble does on larger screens.
               Phones show all of it, so the face looks smaller there. From md it's shown at 122.5%,
-              moved left 11.2% and up 16.6%, which shows the 2000 px square of the original
+              moved left 11.2% and up 22.5%, which shows the 2000 px square of the original
               photo chosen for larger screens, inside the file's 2450 px one. If the photo is
               replaced, work these out again from its framing, or drop the md: sizes to show the
               whole file everywhere. */}
@@ -58,7 +58,7 @@ function Index() {
             height={900}
             // The page's main image: fetched before anything else.
             fetchPriority="high"
-            className="absolute inset-0 size-full max-w-none object-cover md:-top-[16.6%] md:-left-[11.2%] md:size-[122.5%]"
+            className="absolute inset-0 size-full max-w-none object-cover md:-top-[22.5%] md:-left-[11.2%] md:size-[122.5%]"
           />
         </div>
 
