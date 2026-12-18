@@ -45,20 +45,19 @@ function Index() {
         {/* Portrait. On phones it's 17.5rem wide, or narrower if the screen is too narrow for
             that beside the page's side padding. */}
         <div className="blob-bubbly relative aspect-square w-[min(17.5rem,100vw-2.5rem)] justify-self-center overflow-hidden border-[6px] border-secondary shadow-soft md:w-78 lg:w-80 lg:border-8 xl:w-96">
-          {/* The photo file shows more around the face than the bubble does on larger screens.
-              Phones show all of it, so the face looks smaller there. From md it's shown at 120%,
-              moved left 9.95% and up 20%, which shows the 2000 px square of the original
-              photo chosen for larger screens, inside the file's 2400 px one. If the photo is
-              replaced, work these out again from its framing, or drop the md: sizes to show the
-              whole file everywhere. */}
+          {/* The photo file holds both framings. Phones show it at 105.05%, moved left 2.52%,
+              which is a 2180 px square of the original photo; from md it's shown at 114.5%,
+              moved left 7.2% and up 14.5%, which is the 2000 px square chosen for larger screens.
+              The file is the 2290 px square that holds both. If the photo is replaced, work these
+              out again from its framing, or drop the sizes to show the whole file everywhere. */}
           <img
             src={profilePhoto}
             alt={HOME_PORTRAIT_ALT}
-            width={1200}
-            height={1200}
+            width={1000}
+            height={1000}
             // The page's main image: fetched before anything else.
             fetchPriority="high"
-            className="absolute inset-0 size-full max-w-none object-cover md:-top-[20%] md:-left-[9.95%] md:size-[120%]"
+            className="absolute top-0 -left-[2.52%] size-[105.05%] max-w-none object-cover md:-top-[14.5%] md:-left-[7.2%] md:size-[114.5%]"
           />
         </div>
 
