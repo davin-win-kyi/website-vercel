@@ -46,19 +46,19 @@ function Index() {
             that beside the page's side padding. */}
         <div className="blob-bubbly relative aspect-square w-[min(17.5rem,100vw-2.5rem)] justify-self-center overflow-hidden border-[6px] border-secondary shadow-soft md:w-78 lg:w-80 lg:border-8 xl:w-96">
           {/* The photo file shows more around the face than the bubble does on larger screens.
-              Phones show all of it, so the face looks smaller there. From md it's shown at 132.5%,
-              moved left 16.2% and up 26.6%, which shows the 2000 px square of the original
-              photo chosen for larger screens, inside the file's 2650 px one. If the photo is
+              Phones show all of it, so the face looks smaller there. From md it's shown at 160%,
+              moved left 29.95% and up 40.35%, which shows the 2000 px square of the original
+              photo chosen for larger screens, inside the file's 3200 px one. If the photo is
               replaced, work these out again from its framing, or drop the md: sizes to show the
               whole file everywhere. */}
           <img
             src={profilePhoto}
             alt={HOME_PORTRAIT_ALT}
-            width={1000}
-            height={1000}
+            width={1200}
+            height={1200}
             // The page's main image: fetched before anything else.
             fetchPriority="high"
-            className="absolute inset-0 size-full max-w-none object-cover md:-top-[26.6%] md:-left-[16.2%] md:size-[132.5%]"
+            className="absolute inset-0 size-full max-w-none object-cover md:-top-[40.35%] md:-left-[29.95%] md:size-[160%]"
           />
         </div>
 
