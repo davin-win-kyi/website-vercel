@@ -42,9 +42,15 @@ function Index() {
           capped at about the greeting's width (27rem), so no empty space at its end pulls the
           pair off-centre. (If the greeting gets bigger, this cap needs to grow with it.) */}
       <div className="mx-auto grid w-full max-w-5xl items-center gap-y-8 px-5 py-12 md:py-24 lg:grid-cols-[auto_minmax(0,27rem)] lg:justify-center lg:gap-x-15 xl:gap-x-24">
-        {/* Portrait. On phones it's 15rem wide, or narrower if the screen is too narrow for
+        {/* Portrait. On phones it's 17.5rem wide, or narrower if the screen is too narrow for
             that beside the page's side padding. */}
-        <div className="blob-bubbly w-[min(15rem,100vw-2.5rem)] justify-self-center overflow-hidden border-[6px] border-secondary shadow-soft md:w-78 lg:w-80 lg:border-8 xl:w-96">
+        <div className="blob-bubbly relative aspect-square w-[min(17.5rem,100vw-2.5rem)] justify-self-center overflow-hidden border-[6px] border-secondary shadow-soft md:w-78 lg:w-80 lg:border-8 xl:w-96">
+          {/* The photo file shows more around the face than the bubble does on larger screens.
+              Phones show all of it, so the face looks smaller there. From md it's shown at 115%,
+              moved left 7.5% and up 9.1%, which shows the 2000 px square of the original photo
+              chosen for larger screens, inside the file's 2300 px one. If the photo is
+              replaced, work these out again from its framing, or drop the md: sizes to show the
+              whole file everywhere. */}
           <img
             src={profilePhoto}
             alt={HOME_PORTRAIT_ALT}
@@ -52,7 +58,7 @@ function Index() {
             height={900}
             // The page's main image: fetched before anything else.
             fetchPriority="high"
-            className="aspect-square h-full w-full object-cover"
+            className="absolute inset-0 size-full max-w-none object-cover md:-top-[9.1%] md:-left-[7.5%] md:size-[115%]"
           />
         </div>
 
