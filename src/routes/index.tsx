@@ -44,21 +44,15 @@ function Index() {
       <div className="mx-auto grid w-full max-w-5xl items-center gap-y-8 px-5 py-12 md:py-24 lg:grid-cols-[auto_minmax(0,27rem)] lg:justify-center lg:gap-x-15 xl:gap-x-24">
         {/* Portrait. On phones it's 17.5rem wide, or narrower if the screen is too narrow for
             that beside the page's side padding. */}
-        <div className="blob-bubbly relative aspect-square w-[min(17.5rem,100vw-2.5rem)] justify-self-center overflow-hidden border-[6px] border-secondary shadow-soft md:w-78 lg:w-80 lg:border-8 xl:w-96">
-          {/* The photo file holds both framings. Phones show it at 121%, moved left 10.5% and
-              up 12.3%, which is an 1818 px square of the original photo, zoomed in on the face;
-              from md it's shown at 110%, moved left 5% and up 10%, which is the 2000 px square
-              chosen for larger screens. The file is the 2200 px square that holds both. If the
-              photo is replaced, work these out again from its framing, or drop the sizes to
-              show the whole file everywhere. */}
+        <div className="blob-bubbly w-[min(17.5rem,100vw-2.5rem)] justify-self-center overflow-hidden border-[6px] border-secondary shadow-soft md:w-78 lg:w-80 lg:border-8 xl:w-96">
           <img
             src={profilePhoto}
             alt={HOME_PORTRAIT_ALT}
-            width={1000}
-            height={1000}
+            width={900}
+            height={900}
             // The page's main image: fetched before anything else.
             fetchPriority="high"
-            className="absolute -top-[12.3%] -left-[10.5%] size-[121%] max-w-none object-cover md:-top-[10%] md:-left-[5%] md:size-[110%]"
+            className="aspect-square h-full w-full object-cover"
           />
         </div>
 

@@ -44,7 +44,7 @@ export const HOME_PORTRAIT_PATH = "/images/davin-win-kyi.jpg";
 
 // What the two portraits show: their alt text, and the description built into the files. Rewrite
 // one whenever its photo is replaced.
-export const HOME_PORTRAIT_ALT = `Portrait of ${FULL_NAME} smiling in a white T-shirt against a plain gray background`;
+export const HOME_PORTRAIT_ALT = `Portrait of ${FULL_NAME} smiling, wearing a headlamp and a navy T-shirt, in front of trees at night`;
 export const ABOUT_PORTRAIT_ALT = `${FULL_NAME} wearing a mixed-reality headset in front of a graffiti wall`;
 
 // The section of the contact page with the terms for using the site's photos.
