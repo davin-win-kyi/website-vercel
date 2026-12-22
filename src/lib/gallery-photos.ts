@@ -76,4 +76,8 @@ export const photos: Photo[] = [
   { id: "one-arm-flex", set: "tank-top", width: 600, height: 800, caption: "Flex check: passed.", alt: "Davin Win Kyi flexing one arm with a confident smirk in an empty room, wearing a black tank top, gray sweatpants and green slides" },
   { id: "double-biceps-flex", set: "tank-top", width: 600, height: 800, caption: "Empty room, full flex.", alt: "Davin Win Kyi smiling and flexing both arms in a double biceps pose in an empty room, wearing a black tank top, gray sweatpants and green slides" },
   { id: "double-biceps-close-up", set: "tank-top", width: 800, height: 600, caption: "Gun show, front-row seats.", alt: "Close-up of Davin Win Kyi grinning and flexing both arms in a black tank top against a gray wall" },
+  { id: "classroom-peace-signs", group: true, width: 800, height: 600, caption: "Chairs in a circle, smiles all around.", alt: "Five people smiling in a group selfie in a classroom with chairs in a circle, two flashing peace signs and one giving a thumbs-up" },
+  { id: "sunny-office-selfie", width: 800, height: 769, caption: "Sunny side up.", alt: "Selfie of a person in a white T-shirt smiling in an office with tall sunny windows and computer monitors" },
+  { id: "wink-office-selfie", width: 800, height: 740, caption: "Caught mid-wink.", alt: "Selfie of a person in a navy T-shirt winking and laughing in an office with tall windows and a computer monitor" },
+  { id: "beyonce-research-story", width: 523, height: 800, caption: "Research, with a soundtrack.", alt: "Selfie of a person in a black T-shirt with a deadpan look, under the caption \"7 hrs of Beyonce. I love research lol\" and a skull emoji" },
 ];
