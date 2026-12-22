@@ -178,7 +178,7 @@ const publications: Publication[] = [
     links: [
       {
         label: "PDF",
-        href: "https://makeabilitylab.cs.washington.edu/media/publications/Kyi_PreviewarSketchingSpacesForScaleAwareProductDiscoveryInAr_UIST2026.pdf",
+        href: "/papers/PreviewAR.pdf",
       },
       {
         label: "DOI",
@@ -282,6 +282,10 @@ const publications: Publication[] = [
     blurb:
       "A system letting Deaf and hard of hearing users personalize how everyday sounds are visualized in augmented reality.",
     links: [
+      {
+        label: "PDF",
+        href: "/papers/SonoCraftAR.pdf",
+      },
       {
         label: "IEEE",
         href: "https://ieeexplore.ieee.org/document/11236143",

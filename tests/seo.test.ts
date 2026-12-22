@@ -182,6 +182,15 @@ describe("a paper's structured data", () => {
     ]);
   });
 
+  test("gives a PDF on this site by its full address", () => {
+    const hosted = articleOf(
+      { ...paper, links: [{ label: "PDF", href: "/papers/A-New-Paper.pdf" }] },
+      "#p",
+    );
+    assert.equal(hosted.url, `${SITE_URL}/papers/A-New-Paper.pdf`);
+    assert.equal(hosted.sameAs, undefined);
+  });
+
   test("lists a poster as a document about the paper, not as the paper's own address", () => {
     const poster = { label: "Poster", href: "/posters/A-New-Paper-Poster.pdf" };
     const withPoster = articleOf({ ...paper, links: [...(paper.links ?? []), poster] }, "#p");

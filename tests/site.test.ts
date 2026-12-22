@@ -382,6 +382,22 @@ describe("the publications page", () => {
     }
   });
 
+  test("links each paper by full addresses, and the files it links on this site are built", () => {
+    for (const paper of papers) {
+      const documents = ((paper.subjectOf as Node[]) ?? []).map((doc) => doc.url as string);
+      for (const link of [
+        paper.url as string,
+        ...((paper.sameAs as string[]) ?? []),
+        ...documents,
+      ]) {
+        if (link === undefined) continue;
+        assert.match(link, /^https:\/\//, `${paper.name}: ${link}`);
+        const path = localPath(link);
+        if (path) assert.ok(isBuilt(path), `${paper.name}: ${link} isn't in the build`);
+      }
+    }
+  });
+
   test("lists the papers as its parts, and their figures in the sitemap", () => {
     const [collection] = nodesOfType("/publications", "CollectionPage");
     assert.deepEqual(

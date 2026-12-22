@@ -192,13 +192,14 @@ const isPoster = (link: { label: string }) => link.label === "Poster";
 // A paper as structured data, from exactly what the publications page shows: its title, authors
 // (Davin Win Kyi pointing to their entry), summary, figure, and links. Where it appeared is given
 // only once it's out; until then, its status ("In submission", "To appear") is. Links to Davin
-// Win Kyi's own profiles aren't the paper's, so they're left out. A poster isn't given as the
-// paper's address either: it's listed as a document about the paper, at its full address.
+// Win Kyi's own profiles aren't the paper's, so they're left out, and a file on this site (such as
+// the paper's PDF) is given by its full address. A poster isn't given as the paper's address
+// either: it's listed as a document about the paper, at its full address.
 export function scholarlyArticle(paper: Paper, id: string) {
   const [venue, status] = (paper.venue ?? "").split(" · ").map((part) => part.trim());
   const links = (paper.links ?? [])
     .filter((link) => !isPoster(link))
-    .map((link) => link.href)
+    .map((link) => absoluteUrl(link.href))
     .filter((href) => !SAME_AS.includes(href))
     .sort((a, b) => linkRank(a) - linkRank(b));
   const posters = (paper.links ?? []).filter(isPoster).map(({ href }) => ({
