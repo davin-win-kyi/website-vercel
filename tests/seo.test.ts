@@ -182,6 +182,22 @@ describe("a paper's structured data", () => {
     ]);
   });
 
+  test("lists a poster as a document about the paper, not as the paper's own address", () => {
+    const poster = { label: "Poster", href: "/posters/A-New-Paper-Poster.pdf" };
+    const withPoster = articleOf({ ...paper, links: [...(paper.links ?? []), poster] }, "#p");
+    assert.equal(withPoster.url, article.url);
+    assert.deepEqual(withPoster.sameAs, article.sameAs);
+    assert.deepEqual(withPoster.subjectOf, [
+      {
+        "@type": "PresentationDigitalDocument",
+        name: "A New Paper (poster)",
+        url: `${SITE_URL}/posters/A-New-Paper-Poster.pdf`,
+        encodingFormat: "application/pdf",
+      },
+    ]);
+    assert.equal(article.subjectOf, undefined);
+  });
+
   test("makes up nothing the page doesn't say: no dates, no venue without one", () => {
     for (const key of ["datePublished", "dateCreated", "dateModified", "publisher"]) {
       assert.equal(article[key], undefined, key);

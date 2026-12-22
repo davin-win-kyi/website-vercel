@@ -186,16 +186,27 @@ export type Paper = {
 const linkRank = (href: string) =>
   /doi\.org\/|\/doi\//.test(href) ? 0 : /arxiv\.org/.test(href) ? 1 : /\.pdf$/i.test(href) ? 2 : 3;
 
+// A link labelled "Poster" is a poster presenting the paper, not another copy of the paper.
+const isPoster = (link: { label: string }) => link.label === "Poster";
+
 // A paper as structured data, from exactly what the publications page shows: its title, authors
 // (Davin Win Kyi pointing to their entry), summary, figure, and links. Where it appeared is given
 // only once it's out; until then, its status ("In submission", "To appear") is. Links to Davin
-// Win Kyi's own profiles aren't the paper's, so they're left out.
+// Win Kyi's own profiles aren't the paper's, so they're left out. A poster isn't given as the
+// paper's address either: it's listed as a document about the paper, at its full address.
 export function scholarlyArticle(paper: Paper, id: string) {
   const [venue, status] = (paper.venue ?? "").split(" · ").map((part) => part.trim());
   const links = (paper.links ?? [])
+    .filter((link) => !isPoster(link))
     .map((link) => link.href)
     .filter((href) => !SAME_AS.includes(href))
     .sort((a, b) => linkRank(a) - linkRank(b));
+  const posters = (paper.links ?? []).filter(isPoster).map(({ href }) => ({
+    "@type": "PresentationDigitalDocument",
+    name: `${paper.title} (poster)`,
+    url: absoluteUrl(href),
+    ...(/\.pdf$/i.test(href) ? { encodingFormat: "application/pdf" } : {}),
+  }));
   const images = [paper.image, paper.thumb].flatMap((src) => (src ? [absoluteUrl(src)] : []));
   return {
     "@type": "ScholarlyArticle",
@@ -215,6 +226,7 @@ export function scholarlyArticle(paper: Paper, id: string) {
         : {}),
     ...(links.length ? { url: links[0] } : {}),
     ...(links.length > 1 ? { sameAs: links.slice(1) } : {}),
+    ...(posters.length ? { subjectOf: posters } : {}),
   };
 }
 

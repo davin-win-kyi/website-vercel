@@ -184,6 +184,10 @@ const publications: Publication[] = [
         label: "DOI",
         href: "https://doi.org/10.1145/3830397.3841872",
       },
+      {
+        label: "Poster",
+        href: "/posters/PreviewAR-UIST-2026-Poster.pdf",
+      },
     ],
   },
   {
@@ -215,6 +219,10 @@ const publications: Publication[] = [
         label: "DOI",
         href: "https://doi.org/10.1145/3830397.3842478",
       },
+      {
+        label: "Poster",
+        href: "/posters/TranslateAR-UIST-2026-Poster.pdf",
+      },
     ],
   },
   {
@@ -244,6 +252,10 @@ const publications: Publication[] = [
       {
         label: "DOI",
         href: "https://doi.org/10.1145/3830397.3841898",
+      },
+      {
+        label: "Poster",
+        href: "/posters/Targeted-Interaction-Agents-UIST-2026-Poster.pdf",
       },
     ],
   },
