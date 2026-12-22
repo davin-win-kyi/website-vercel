@@ -164,7 +164,7 @@ const publications: Publication[] = [
     thumbAlt:
       "PreviewAR figure: free-form sketches over photos of a bedroom, a kitchen and a living room, and the scale-aware AR previews of a chair, a lamp and a table they lead to",
     imageLabel: "PreviewAR",
-    venue: "UIST '26 · To appear",
+    venue: "UIST '26 Adjunct",
     authors: [
       { name: "Davin Win Kyi", emphasis: true },
       { name: "Jason Kim" },
@@ -199,7 +199,7 @@ const publications: Publication[] = [
     thumbAlt:
       "TranslateAR examples: a snack package, a stop sign and an “OPEN” neon sign, each shown again with its text translated into Korean in place, in the same style",
     imageLabel: "TranslateAR",
-    venue: "UIST '26 · To appear",
+    venue: "UIST '26 Adjunct",
     authors: [
       { name: "Minbeom Kim" },
       { name: "Jason Kim" },
@@ -233,7 +233,7 @@ const publications: Publication[] = [
     thumbAlt:
       "Targeted Interaction Agents figure: an LLM agent checking where links lead over two turns, a rubric that flags a link-purpose failure (WCAG 2.4.4), and results comparing checkers, earlier LLM methods and this approach",
     imageLabel: "Web Accessibility Agents",
-    venue: "UIST '26 Adjunct · To appear",
+    venue: "UIST '26 Adjunct",
     authors: [
       { name: "Mingyuan Zhong" },
       { name: "Ajit Mallavarapu" },
@@ -285,6 +285,10 @@ const publications: Publication[] = [
       {
         label: "PDF",
         href: "/papers/SonoCraftAR.pdf",
+      },
+      {
+        label: "arXiv",
+        href: "https://arxiv.org/abs/2508.17597",
       },
       {
         label: "IEEE",
