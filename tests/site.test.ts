@@ -65,6 +65,7 @@ const PAGES: Record<string, { title: string; type: string }> = {
   },
   "/about": { title: "About — Davin Win Kyi", type: "AboutPage" },
   "/publications": { title: "Research Publications — Davin Win Kyi", type: "CollectionPage" },
+  "/projects": { title: "Projects — Davin Win Kyi", type: "CollectionPage" },
   "/teaching": { title: "Teaching — Davin Win Kyi", type: "WebPage" },
   "/hobbies": { title: "Hobbies — Davin Win Kyi", type: "WebPage" },
   "/gallery": { title: "Gallery — Davin Win Kyi", type: "ImageGallery" },
@@ -409,6 +410,51 @@ describe("the publications page", () => {
       assert.ok(isBuilt(localPath(image) ?? ""), `${image} isn't in the build`);
       assert.ok(listed.includes(image), `${image} isn't in the sitemap`);
     }
+  });
+});
+
+describe("the projects page", () => {
+  const page = pageAt("/projects");
+  const cards = [...page.body.matchAll(/<article[^>]*\bid="([^"]+)"[^>]*>([\s\S]*?)<\/article>/g)];
+  const works = nodesOfType("/projects", "CreativeWork");
+
+  test("describes every project it shows, from what it shows", () => {
+    assert.ok(cards.length > 0, "projects on the page");
+    assert.equal(works.length, cards.length);
+    for (const [, id, card] of cards) {
+      const work = works.find((w) => w["@id"] === `${SITE}/projects#${id}`);
+      assert.ok(work, `no structured data for #${id}`);
+      assert.equal(work.name, textOf(/<h2[^>]*>([\s\S]*?)<\/h2>/.exec(card)?.[1] ?? ""));
+      const shown = textOf(/<\/h2>\s*<p[^>]*>([\s\S]*?)<\/p>/.exec(card)?.[1] ?? "").split(", ");
+      assert.deepEqual(
+        (work.author as Node[]).map((author) => author.name),
+        shown,
+        `${id}: authors`,
+      );
+    }
+  });
+
+  test("lists the projects as its parts, with their posters and pictures built", () => {
+    const [collection] = nodesOfType("/projects", "CollectionPage");
+    assert.deepEqual(
+      (collection.hasPart as Node[]).map((part) => part["@id"]),
+      works.map((work) => work["@id"]),
+    );
+    const listed = sitemapImages("/projects");
+    for (const work of works) {
+      for (const poster of (work.subjectOf as Node[]) ?? []) {
+        const url = poster.url as string;
+        assert.ok(isBuilt(localPath(url) ?? ""), `${url} isn't in the build`);
+      }
+      for (const image of (work.image as string[]) ?? []) {
+        assert.ok(isBuilt(localPath(image) ?? ""), `${image} isn't in the build`);
+        assert.ok(listed.includes(image), `${image} isn't in the sitemap`);
+      }
+    }
+  });
+
+  test("is in the site's menu", () => {
+    assert.match(page.body, /aria-label="Main navigation"[\s\S]*?href="\/projects"/);
   });
 });
 

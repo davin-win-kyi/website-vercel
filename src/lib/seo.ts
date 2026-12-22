@@ -186,38 +186,49 @@ export type Paper = {
 const linkRank = (href: string) =>
   /doi\.org\/|\/doi\//.test(href) ? 0 : /arxiv\.org/.test(href) ? 1 : /\.pdf$/i.test(href) ? 2 : 3;
 
-// A link labelled "Poster" is a poster presenting the paper, not another copy of the paper.
-const isPoster = (link: { label: string }) => link.label === "Poster";
+type WorkLink = { label: string; href: string };
 
-// A paper as structured data, from exactly what the publications page shows: its title, authors
-// (Davin Win Kyi pointing to their entry), summary, figure, and links. Where it appeared is given
-// only once it's out; until then, its status ("In submission", "To appear") is. Links to Davin
-// Win Kyi's own profiles aren't the paper's, so they're left out, and a file on this site (such as
-// the paper's PDF) is given by its full address. A poster isn't given as the paper's address
-// either: it's listed as a document about the paper, at its full address.
-export function scholarlyArticle(paper: Paper, id: string) {
-  const [venue, status] = (paper.venue ?? "").split(" · ").map((part) => part.trim());
-  const links = (paper.links ?? [])
+// A link labelled "Poster" is a poster presenting the work, not another copy of it.
+const isPoster = (link: WorkLink) => link.label === "Poster";
+
+// A work's own addresses, in full (a file on this site too). Links to Davin Win Kyi's profiles
+// aren't the work's, so they're left out, and so are its posters.
+const ownLinks = (links: WorkLink[] = []) =>
+  links
     .filter((link) => !isPoster(link))
     .map((link) => absoluteUrl(link.href))
-    .filter((href) => !SAME_AS.includes(href))
-    .sort((a, b) => linkRank(a) - linkRank(b));
-  const posters = (paper.links ?? []).filter(isPoster).map(({ href }) => ({
+    .filter((href) => !SAME_AS.includes(href));
+
+// A work's posters, as documents about it, at their full addresses.
+const posterDocuments = (title: string, links: WorkLink[] = []) =>
+  links.filter(isPoster).map(({ href }) => ({
     "@type": "PresentationDigitalDocument",
-    name: `${paper.title} (poster)`,
+    name: `${title} (poster)`,
     url: absoluteUrl(href),
     ...(/\.pdf$/i.test(href) ? { encodingFormat: "application/pdf" } : {}),
   }));
+
+// The people who made a work, in order: Davin Win Kyi pointing to their entry, the others by name.
+const authorNodes = (authors: { name: string }[]) =>
+  authors.map(({ name }) =>
+    name === FULL_NAME || name === SHORT_NAME
+      ? { "@type": "Person", "@id": PERSON_ID, name: FULL_NAME }
+      : { "@type": "Person", name },
+  );
+
+// A paper as structured data, from exactly what the publications page shows: its title, authors,
+// summary, figure, and links (its own addresses, then its posters as documents about it). Where it
+// appeared is given only once it's out; until then, its status ("In submission", "To appear") is.
+export function scholarlyArticle(paper: Paper, id: string) {
+  const [venue, status] = (paper.venue ?? "").split(" · ").map((part) => part.trim());
+  const links = ownLinks(paper.links).sort((a, b) => linkRank(a) - linkRank(b));
+  const posters = posterDocuments(paper.title, paper.links);
   const images = [paper.image, paper.thumb].flatMap((src) => (src ? [absoluteUrl(src)] : []));
   return {
     "@type": "ScholarlyArticle",
     "@id": id,
     name: paper.title,
-    author: paper.authors.map(({ name }) =>
-      name === FULL_NAME || name === SHORT_NAME
-        ? { "@type": "Person", "@id": PERSON_ID, name: FULL_NAME }
-        : { "@type": "Person", name },
-    ),
+    author: authorNodes(paper.authors),
     ...(paper.blurb ? { description: paper.blurb } : {}),
     ...(images.length ? { image: images } : {}),
     ...(status
@@ -225,6 +236,41 @@ export function scholarlyArticle(paper: Paper, id: string) {
       : venue
         ? { isPartOf: { "@type": "CreativeWork", name: venue } }
         : {}),
+    ...(links.length ? { url: links[0] } : {}),
+    ...(links.length > 1 ? { sameAs: links.slice(1) } : {}),
+    ...(posters.length ? { subjectOf: posters } : {}),
+  };
+}
+
+export type Project = {
+  title: string;
+  authors: { name: string }[];
+  blurb?: string;
+  // What it's about, as the card shows it above the title ("Deep learning · Ordinal regression").
+  topics?: string;
+  links?: WorkLink[];
+  // The card picture.
+  thumb?: string;
+};
+
+// A project as structured data, from exactly what the projects page shows: its title, authors,
+// summary, picture, topics, and links (its own addresses, then its posters as documents about it),
+// the same way as a paper's. Nothing the page doesn't say, like a date or a venue, is added.
+export function projectWork(project: Project, id: string) {
+  const links = ownLinks(project.links);
+  const posters = posterDocuments(project.title, project.links);
+  const topics = (project.topics ?? "")
+    .split(" · ")
+    .map((topic) => topic.trim())
+    .filter(Boolean);
+  return {
+    "@type": "CreativeWork",
+    "@id": id,
+    name: project.title,
+    author: authorNodes(project.authors),
+    ...(project.blurb ? { description: project.blurb } : {}),
+    ...(project.thumb ? { image: [absoluteUrl(project.thumb)] } : {}),
+    ...(topics.length ? { keywords: topics } : {}),
     ...(links.length ? { url: links[0] } : {}),
     ...(links.length > 1 ? { sameAs: links.slice(1) } : {}),
     ...(posters.length ? { subjectOf: posters } : {}),

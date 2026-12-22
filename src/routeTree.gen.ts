@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TeachingRouteImport } from './routes/teaching'
 import { Route as PublicationsRouteImport } from './routes/publications'
+import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as HobbiesRouteImport } from './routes/hobbies'
 import { Route as GalleryRouteImport } from './routes/gallery'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -25,6 +26,11 @@ const TeachingRoute = TeachingRouteImport.update({
 const PublicationsRoute = PublicationsRouteImport.update({
   id: '/publications',
   path: '/publications',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjectsRoute = ProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
 const HobbiesRoute = HobbiesRouteImport.update({
@@ -59,6 +65,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/hobbies': typeof HobbiesRoute
+  '/projects': typeof ProjectsRoute
   '/publications': typeof PublicationsRoute
   '/teaching': typeof TeachingRoute
 }
@@ -68,6 +75,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/hobbies': typeof HobbiesRoute
+  '/projects': typeof ProjectsRoute
   '/publications': typeof PublicationsRoute
   '/teaching': typeof TeachingRoute
 }
@@ -78,6 +86,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/gallery': typeof GalleryRoute
   '/hobbies': typeof HobbiesRoute
+  '/projects': typeof ProjectsRoute
   '/publications': typeof PublicationsRoute
   '/teaching': typeof TeachingRoute
 }
@@ -89,6 +98,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/hobbies'
+    | '/projects'
     | '/publications'
     | '/teaching'
   fileRoutesByTo: FileRoutesByTo
@@ -98,6 +108,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/hobbies'
+    | '/projects'
     | '/publications'
     | '/teaching'
   id:
@@ -107,6 +118,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/gallery'
     | '/hobbies'
+    | '/projects'
     | '/publications'
     | '/teaching'
   fileRoutesById: FileRoutesById
@@ -117,6 +129,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   GalleryRoute: typeof GalleryRoute
   HobbiesRoute: typeof HobbiesRoute
+  ProjectsRoute: typeof ProjectsRoute
   PublicationsRoute: typeof PublicationsRoute
   TeachingRoute: typeof TeachingRoute
 }
@@ -135,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/publications'
       fullPath: '/publications'
       preLoaderRoute: typeof PublicationsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projects': {
+      id: '/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/hobbies': {
@@ -181,6 +201,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   GalleryRoute: GalleryRoute,
   HobbiesRoute: HobbiesRoute,
+  ProjectsRoute: ProjectsRoute,
   PublicationsRoute: PublicationsRoute,
   TeachingRoute: TeachingRoute,
 }

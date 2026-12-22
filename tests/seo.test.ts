@@ -1,14 +1,16 @@
 // Tests the helpers every page uses for its metadata and structured data (src/lib/seo.ts): the
 // canonical address and link-preview tags, the page's graph (Davin Win Kyi once, and the page as
-// about them), and a paper described from its own details, with nothing made up.
+// about them), and a paper or project described from its own details, with nothing made up.
 import { describe, test } from "node:test";
 import assert from "node:assert/strict";
 import {
   type Paper,
+  type Project,
   jsonLd,
   pageGraph,
   pageHead,
   pageUrl,
+  projectWork,
   rootHead,
   scholarlyArticle,
 } from "../src/lib/seo.ts";
@@ -212,6 +214,54 @@ describe("a paper's structured data", () => {
       assert.equal(article[key], undefined, key);
     }
     const bare = articleOf({ title: "Bare", authors: [{ name: "Davin Win Kyi" }] }, "#b");
+    assert.deepEqual(Object.keys(bare).sort(), ["@id", "@type", "author", "name"]);
+  });
+});
+
+describe("a project's structured data", () => {
+  const project: Project = {
+    title: "A New Project",
+    authors: [{ name: "Ada Example" }, { name: "Davin Win Kyi" }],
+    blurb: "What the project is about.",
+    topics: "Deep learning · Ordinal regression",
+    thumb: "/assets/project-thumb.jpg",
+    links: [{ label: "Poster", href: "/posters/A-New-Project-Poster.pdf" }],
+  };
+  const work = projectWork(project, `${SITE_URL}/projects#a-new-project`) as Node;
+
+  test("comes from what its card shows, with Davin Win Kyi pointing to their entry", () => {
+    assert.equal(work["@type"], "CreativeWork");
+    assert.equal(work["@id"], `${SITE_URL}/projects#a-new-project`);
+    assert.equal(work.name, "A New Project");
+    assert.equal(work.description, "What the project is about.");
+    assert.deepEqual(work.image, [`${SITE_URL}/assets/project-thumb.jpg`]);
+    assert.deepEqual(work.keywords, ["Deep learning", "Ordinal regression"]);
+    assert.deepEqual(work.author, [
+      { "@type": "Person", name: "Ada Example" },
+      { "@type": "Person", "@id": PERSON_ID, name: "Davin Win Kyi" },
+    ]);
+  });
+
+  test("lists its poster as a document about it, and any other link as its address", () => {
+    assert.deepEqual(work.subjectOf, [
+      {
+        "@type": "PresentationDigitalDocument",
+        name: "A New Project (poster)",
+        url: `${SITE_URL}/posters/A-New-Project-Poster.pdf`,
+        encodingFormat: "application/pdf",
+      },
+    ]);
+    assert.equal(work.url, undefined);
+    const code = { label: "Code", href: "https://github.com/example/project" };
+    const withCode = projectWork({ ...project, links: [code, ...(project.links ?? [])] }, "#p");
+    assert.equal((withCode as Node).url, code.href);
+  });
+
+  test("makes up nothing the page doesn't say: no dates, no venue", () => {
+    for (const key of ["datePublished", "dateCreated", "dateModified", "publisher", "isPartOf"]) {
+      assert.equal(work[key], undefined, key);
+    }
+    const bare = projectWork({ title: "Bare", authors: [{ name: "Davin Win Kyi" }] }, "#b");
     assert.deepEqual(Object.keys(bare).sort(), ["@id", "@type", "author", "name"]);
   });
 });
