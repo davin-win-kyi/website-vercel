@@ -9,7 +9,7 @@ import translateImg from "@/assets/pub-translatear-fig.jpg";
 import targetedImg from "@/assets/pub-targeted-agents-fig.jpg";
 import interImg from "@/assets/pub-intera11y-fig.jpg";
 import eyeqImg from "@/assets/pub-eyeq-fig.jpg";
-import pageAssistImg from "@/assets/pageassist.png";
+import pageAssistImg from "@/assets/pub-pageassist-fig.jpg";
 import sonoThumb from "@/assets/pub-thumbs/sonocraftar.jpg";
 import taskThumb from "@/assets/pub-thumbs/taskaudit.jpg";
 import romansThumb from "@/assets/pub-thumbs/romans.jpg";
@@ -18,7 +18,7 @@ import translateThumb from "@/assets/pub-thumbs/translatear.jpg";
 import targetedThumb from "@/assets/pub-thumbs/targeted-agents.jpg";
 import interThumb from "@/assets/pub-thumbs/intera11y.jpg";
 import eyeqThumb from "@/assets/pub-thumbs/eyeq.jpg";
-import pageAssistThumb from "@/assets/pub-thumbs/pageassist.png";
+import pageAssistThumb from "@/assets/pub-thumbs/pageassist.jpg";
 import { StructuredData } from "@/components/StructuredData";
 import { PROFILES } from "@/lib/links";
 import { type PageInfo, pageHead, pageUrl, scholarlyArticle } from "@/lib/seo";
@@ -45,9 +45,6 @@ type Publication = {
   // The full figure's width and height in pixels.
   imageSize?: [number, number];
   thumb?: string;
-  // The card picture's width and height, only when its shape differs from the full figure's
-  // (PageAssist's is a crop, since its figure is a long, thin strip).
-  thumbSize?: [number, number];
   // What the card picture shows, for people who can't see it (and for search engines).
   thumbAlt?: string;
   imageLabel?: string;
@@ -63,11 +60,10 @@ const publications: Publication[] = [
     title:
       "PageAssist: End-User Authoring of Generative Interfaces for Progress Tracking on Webpages",
     image: pageAssistImg,
-    imageSize: [2612, 636],
+    imageSize: [2400, 1800],
     thumb: pageAssistThumb,
-    thumbSize: [1000, 500],
     thumbAlt:
-      "PageAssist figure: a cluttered webpage turned into a generated step-by-step interface, then refined through requests like “Make it read like a book with serif font”",
+      "PageAssist summary figure: a person finds a cluttered Canva tutorial hard to follow and asks in chat for a clean reading view, then for a step-by-step guide that reads like a book; PageAssist saves these preferences apart from each page's steps, so the guide's layout is reused with new steps for a Kargo job application, and a new form question is added to a progress tracker while unrelated changes like ads are ignored",
     imageLabel: "PageAssist",
     venue: "IUI '27 · In submission",
     authors: [
@@ -405,8 +401,8 @@ function Publications() {
                   alt={p.thumbAlt ?? ""}
                   loading={i < 4 ? "eager" : "lazy"}
                   decoding="async"
-                  width={(p.thumbSize ?? p.imageSize)?.[0]}
-                  height={(p.thumbSize ?? p.imageSize)?.[1]}
+                  width={p.imageSize?.[0]}
+                  height={p.imageSize?.[1]}
                   className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
                 {/* Shown on hover and keyboard focus, and always on touch screens. */}
