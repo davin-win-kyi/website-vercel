@@ -1,22 +1,22 @@
 import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Expand, X } from "lucide-react";
-import sonoImg from "@/assets/pub-sonocraftar-fig.png";
+import sonoImg from "@/assets/pub-sonocraftar-fig.jpg";
 import taskImg from "@/assets/pub-taskaudit-fig.jpg";
-import romansImg from "@/assets/pub-romans-fig.png";
-import previewImg from "@/assets/previewar.png";
-import translateImg from "@/assets/translatear.png";
-import targetedImg from "@/assets/targeted_interaction_agents.png";
-import interImg from "@/assets/intera11y.png";
-import eyeqImg from "@/assets/eyeq.jpg";
+import romansImg from "@/assets/pub-romans-fig.jpg";
+import previewImg from "@/assets/pub-previewar-fig.jpg";
+import translateImg from "@/assets/pub-translatear-fig.jpg";
+import targetedImg from "@/assets/pub-targeted-agents-fig.jpg";
+import interImg from "@/assets/pub-intera11y-fig.jpg";
+import eyeqImg from "@/assets/pub-eyeq-fig.jpg";
 import pageAssistImg from "@/assets/pageassist.png";
 import sonoThumb from "@/assets/pub-thumbs/sonocraftar.jpg";
 import taskThumb from "@/assets/pub-thumbs/taskaudit.jpg";
-import romansThumb from "@/assets/pub-thumbs/romans.png";
+import romansThumb from "@/assets/pub-thumbs/romans.jpg";
 import previewThumb from "@/assets/pub-thumbs/previewar.jpg";
 import translateThumb from "@/assets/pub-thumbs/translatear.jpg";
-import targetedThumb from "@/assets/pub-thumbs/targeted-agents.png";
-import interThumb from "@/assets/pub-thumbs/intera11y.png";
+import targetedThumb from "@/assets/pub-thumbs/targeted-agents.jpg";
+import interThumb from "@/assets/pub-thumbs/intera11y.jpg";
 import eyeqThumb from "@/assets/pub-thumbs/eyeq.jpg";
 import pageAssistThumb from "@/assets/pub-thumbs/pageassist.png";
 import { StructuredData } from "@/components/StructuredData";
@@ -79,10 +79,10 @@ const publications: Publication[] = [
   {
     title: "InterA11y: Interactive Web Accessibility Error Detection with LLM Agents",
     image: interImg,
-    imageSize: [1712, 524],
+    imageSize: [2400, 1800],
     thumb: interThumb,
     thumbAlt:
-      "InterA11y flow diagram: 93 checks (13.6%) get a deterministic result and 547 (80.2%) go to LLM judgment, which settles 207 (30.4%) directly and 340 (49.9%) with agentic tools",
+      "InterA11y flow diagram: 93 test cases (13.6%) get a deterministic result and 547 (80.2%) go to LLM judgment, which settles 207 (30.4%) directly and 340 (49.9%) with agentic tools",
     imageLabel: "InterA11y",
     venue: "TheWebConf '27 · In submission",
     authors: [
@@ -106,10 +106,10 @@ const publications: Publication[] = [
   {
     title: "EyeQ: Exploring Corneal Reflection for Mobile Context Sensing",
     image: eyeqImg,
-    imageSize: [1600, 490],
+    imageSize: [2400, 1800],
     thumb: eyeqThumb,
     thumbAlt:
-      "EyeQ figure: an AI-enhanced crop of an eye's iris, and a crop of the cornea whose reflection a vision-language model labels with objects such as a wall, monitors, a desk and a keyboard",
+      "EyeQ figure: an AI-enhanced crop of an eye's iris, and a crop of its cornea in which a vision-language model labels the reflected wall, two monitors, desk and keyboard, and a picture of a cat on one screen",
     imageLabel: "EyeQ",
     venue: "CHI '27 · In submission",
     authors: [
@@ -136,10 +136,10 @@ const publications: Publication[] = [
     title:
       "Do as the Romans Do: Learning Universal Behaviors from Heterogeneous Agents",
     image: romansImg,
-    imageSize: [2600, 637],
+    imageSize: [2400, 1800],
     thumb: romansThumb,
     thumbAlt:
-      "Diagram of GRID (General Reward Inference and Disentanglement): observations of a varied population, such as a cyclist, a runner and a wheelchair user, yield a general reward and task-specific rewards",
+      "Diagram of GRID (General Reward Inference and Disentanglement): the rewards of people pursuing different goals, such as a cyclist, a runner and a wheelchair user, separated into a general reward and a task-specific reward",
     venue: "ICML '27 · In submission",
     authors: [
       { name: "Caleb Chang" },
@@ -159,10 +159,10 @@ const publications: Publication[] = [
   {
     title: "PreviewAR: Sketching Spaces for Scale-Aware Product Discovery in AR",
     image: previewImg,
-    imageSize: [1275, 400],
+    imageSize: [2400, 1800],
     thumb: previewThumb,
     thumbAlt:
-      "PreviewAR figure: free-form sketches over photos of a bedroom, a kitchen and a living room, and the scale-aware AR previews of a chair, a lamp and a table they lead to",
+      "PreviewAR figure: a phone view of a room with a green box, beside size limits for a bed (up to 80 in long, 70 in wide and 50 in high), and two beds that fit, compared in AR",
     imageLabel: "PreviewAR",
     venue: "UIST '26 Adjunct",
     authors: [
@@ -194,10 +194,10 @@ const publications: Publication[] = [
     title:
       "TranslateAR: Towards Style-Preserving In-Situ Text Translation in Augmented Reality",
     image: translateImg,
-    imageSize: [1430, 420],
+    imageSize: [2400, 1800],
     thumb: translateThumb,
     thumbAlt:
-      "TranslateAR examples: a snack package, a stop sign and an “OPEN” neon sign, each shown again with its text translated into Korean in place, in the same style",
+      "TranslateAR examples: a cereal box, a stop sign and an “OPEN” neon sign, each shown again with its text translated into Korean in the same style, down to the sign's neon glow",
     imageLabel: "TranslateAR",
     venue: "UIST '26 Adjunct",
     authors: [
@@ -228,10 +228,10 @@ const publications: Publication[] = [
   {
     title: "Targeted Interaction Agents for Web Accessibility Evaluation",
     image: targetedImg,
-    imageSize: [1478, 376],
+    imageSize: [2400, 1800],
     thumb: targetedThumb,
     thumbAlt:
-      "Targeted Interaction Agents figure: an LLM agent checking where links lead over two turns, a rubric that flags a link-purpose failure (WCAG 2.4.4), and results comparing checkers, earlier LLM methods and this approach",
+      "Targeted Interaction Agents figure: an LLM agent reasons, uses tools and observes until it has enough evidence, finding that two links lead to /pricing and /careers, and a link-purpose rubric marks a WCAG 2.4.4 failure: same link name, different destinations",
     imageLabel: "Web Accessibility Agents",
     venue: "UIST '26 Adjunct",
     authors: [
@@ -263,7 +263,7 @@ const publications: Publication[] = [
     title:
       "SonoCraftAR: Towards Supporting Personalized Authoring of Sound-Reactive AR Interfaces by Deaf and Hard of Hearing Users",
     image: sonoImg,
-    imageSize: [1099, 437],
+    imageSize: [1800, 1800],
     thumb: sonoThumb,
     thumbAlt:
       "SonoCraftAR examples: sound-reactive AR graphics beside a smart speaker, made from prompts such as “A cute arrow that changes in size”, “A pulse resembling a wifi signal” and “A purple music disc”",
@@ -304,10 +304,10 @@ const publications: Publication[] = [
     title:
       "TaskAudit: Detecting Functiona11ity Errors in Mobile Apps via Agentic Task Execution",
     image: taskImg,
-    imageSize: [2000, 1500],
+    imageSize: [2880, 1620],
     thumb: taskThumb,
     thumbAlt:
-      "TaskAudit examples of accessibility errors in a flight app: a swap button that never receives focus, a text field that double-tapping can't activate, and a search button misleadingly labelled “Explore”",
+      "TaskAudit examples of accessibility errors found with a screen reader: a button that swaps two stations never receives focus, double-tapping a destination field doesn't activate it, and a search button is announced as “Explore”",
     venue: "CHI '26",
     authors: [
       { name: "Mingyuan Zhong" },
