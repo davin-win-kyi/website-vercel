@@ -80,4 +80,6 @@ export const photos: Photo[] = [
   { id: "sunny-office-selfie", width: 800, height: 769, caption: "Sunny side up.", alt: "Selfie of a person in a white T-shirt smiling in an office with tall sunny windows and computer monitors" },
   { id: "wink-office-selfie", width: 800, height: 740, caption: "Caught mid-wink.", alt: "Selfie of a person in a navy T-shirt winking and laughing in an office with tall windows and a computer monitor" },
   { id: "beyonce-research-story", width: 523, height: 800, caption: "Research, with a soundtrack.", alt: "Selfie of a person in a black T-shirt with a deadpan look, under the caption \"7 hrs of Beyonce. I love research lol\" and a skull emoji" },
+  { id: "snowball-throw", width: 594, height: 800, caption: "Snowball, locked and loaded.", alt: "A person in a white puffer jacket smiling and holding up a snowball, ready to throw, on a snowy street lined with trees and houses" },
+  { id: "christmas-tree-lobby", width: 368, height: 800, caption: "Holiday spirit, fully lit.", alt: "A person in a navy quilted jacket standing with hands in pockets in front of a tall decorated Christmas tree in a bright lobby with wooden floors" },
 ];
