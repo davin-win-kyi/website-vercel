@@ -53,7 +53,7 @@ export const photos: Photo[] = [
   { id: "bearded-selfie", width: 800, height: 772, caption: "The beard era.", alt: "Smiling selfie of Davin Win Kyi with a beard, in a black T-shirt" },
   { id: "japanese-restaurant-friends", group: true, width: 700, height: 514, caption: "Sushi first, questions later.", alt: "Davin Win Kyi and a friend smiling in a booth at a Japanese restaurant" },
   { id: "throwback-photo", group: true, width: 694, height: 430, caption: "Throwback on the big screen.", alt: "A screen showing an old photo of a young Davin Win Kyi and another boy smiling outdoors" },
-  { id: "public-market-sign", width: 646, height: 800, caption: "Main character at Pike Place.", alt: "Davin Win Kyi standing under the glowing Public Market neon sign at night" },
+  { id: "public-market-sign", top: 3, width: 646, height: 800, caption: "Main character at Pike Place.", alt: "Davin Win Kyi standing under the glowing Public Market neon sign at night" },
   { id: "restaurant-selfie", group: true, width: 694, height: 748, caption: "Good food, better company.", alt: "Davin Win Kyi in a selfie with a friend outside a restaurant" },
   { id: "city-street-selfie", group: true, width: 608, height: 800, caption: "City walk, zero plans.", alt: "Davin Win Kyi in a selfie with a friend on a city street lined with tall buildings" },
   { id: "mountain-ledge-friends", group: true, width: 466, height: 800, caption: "Summit-adjacent.", alt: "Davin Win Kyi and two friends sitting on a ledge in front of snowy mountains" },
@@ -80,6 +80,6 @@ export const photos: Photo[] = [
   { id: "sunny-office-selfie", width: 800, height: 769, caption: "Sunny side up.", alt: "Selfie of a person in a white T-shirt smiling in an office with tall sunny windows and computer monitors" },
   { id: "wink-office-selfie", width: 800, height: 740, caption: "Caught mid-wink.", alt: "Selfie of a person in a navy T-shirt winking and laughing in an office with tall windows and a computer monitor" },
   { id: "beyonce-research-story", width: 523, height: 800, caption: "Research, with a soundtrack.", alt: "Selfie of a person in a black T-shirt with a deadpan look, under the caption \"7 hrs of Beyonce. I love research lol\" and a skull emoji" },
-  { id: "snowball-throw", width: 594, height: 800, caption: "Snowball, locked and loaded.", alt: "A person in a white puffer jacket smiling and holding up a snowball, ready to throw, on a snowy street lined with trees and houses" },
-  { id: "christmas-tree-lobby", width: 368, height: 800, caption: "Holiday spirit, fully lit.", alt: "A person in a navy quilted jacket standing with hands in pockets in front of a tall decorated Christmas tree in a bright lobby with wooden floors" },
+  { id: "snowball-throw", top: 3, width: 594, height: 800, caption: "Snowball, locked and loaded.", alt: "A person in a white puffer jacket smiling and holding up a snowball, ready to throw, on a snowy street lined with trees and houses" },
+  { id: "christmas-tree-lobby", top: 3, width: 368, height: 800, caption: "Holiday spirit, fully lit.", alt: "A person in a navy quilted jacket standing with hands in pockets in front of a tall decorated Christmas tree in a bright lobby with wooden floors" },
 ];
