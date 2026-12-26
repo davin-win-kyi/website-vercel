@@ -39,12 +39,15 @@ type Link = { label: string; href: string };
 
 type Publication = {
   title: string;
-  // `image` is the full figure, shown when it's clicked. `thumb` is a 2:1 crop of its most
-  // telling part, sized to fill the card.
+  // `image` is the full figure, shown large when it's clicked. `thumb` is the card's picture: the
+  // whole figure at card size, shown uncropped in the card's 4:3 box.
   image?: string;
   // The full figure's width and height in pixels.
   imageSize?: [number, number];
   thumb?: string;
+  // The card picture's width and height, only when its shape differs from the full figure's
+  // (PageAssist's is a crop, since its figure is a long, thin strip).
+  thumbSize?: [number, number];
   // What the card picture shows, for people who can't see it (and for search engines).
   thumbAlt?: string;
   imageLabel?: string;
@@ -62,6 +65,7 @@ const publications: Publication[] = [
     image: pageAssistImg,
     imageSize: [2612, 636],
     thumb: pageAssistThumb,
+    thumbSize: [1000, 500],
     thumbAlt:
       "PageAssist figure: a cluttered webpage turned into a generated step-by-step interface, then refined through requests like “Make it read like a book with serif font”",
     imageLabel: "PageAssist",
@@ -82,7 +86,7 @@ const publications: Publication[] = [
     imageSize: [2400, 1800],
     thumb: interThumb,
     thumbAlt:
-      "InterA11y flow diagram: 93 test cases (13.6%) get a deterministic result and 547 (80.2%) go to LLM judgment, which settles 207 (30.4%) directly and 340 (49.9%) with agentic tools",
+      "InterA11y summary figure: in one run on 682 test cases, 42 aren't selected, 93 get a deterministic result, 207 an LLM result and 340 (49.9%) an agentic result using interactive tools; below, an example of each outcome, such as a page that uses color alone to show which tests passed",
     imageLabel: "InterA11y",
     venue: "TheWebConf '27 · In submission",
     authors: [
@@ -109,7 +113,7 @@ const publications: Publication[] = [
     imageSize: [2400, 1800],
     thumb: eyeqThumb,
     thumbAlt:
-      "EyeQ figure: an AI-enhanced crop of an eye's iris, and a crop of its cornea in which a vision-language model labels the reflected wall, two monitors, desk and keyboard, and a picture of a cat on one screen",
+      "EyeQ summary figure: a phone photo of a person's face, an AI-enhanced crop of one iris, and its corneal reflection, in which a vision-language model finds a wall, two monitors, a desk, a keyboard and a picture of a cat on one screen; below, the pipeline from capture on the phone through server-side image enhancement to the model's JSON output",
     imageLabel: "EyeQ",
     venue: "CHI '27 · In submission",
     authors: [
@@ -139,7 +143,7 @@ const publications: Publication[] = [
     imageSize: [2400, 1800],
     thumb: romansThumb,
     thumbAlt:
-      "Diagram of GRID (General Reward Inference and Disentanglement): the rewards of people pursuing different goals, such as a cyclist, a runner and a wheelchair user, separated into a general reward and a task-specific reward",
+      "Do as the Romans Do summary figure: GRID (General Reward Inference and Disentanglement) takes the rewards of people pursuing different goals, separates a general reward from task-specific ones, trains a generalist agent with shared skills, and fine-tunes it into a specialist for a new task; below, a diagram of how its networks separate the two rewards",
     venue: "ICML '27 · In submission",
     authors: [
       { name: "Caleb Chang" },
@@ -162,7 +166,7 @@ const publications: Publication[] = [
     imageSize: [2400, 1800],
     thumb: previewThumb,
     thumbAlt:
-      "PreviewAR figure: a phone view of a room with a green box, beside size limits for a bed (up to 80 in long, 70 in wide and 50 in high), and two beds that fit, compared in AR",
+      "PreviewAR summary figure: a user scans the floor and sketches a space, chooses a bed and sets size limits (up to 80 in long, 70 in wide and 50 in high), then compares matching beds in AR; below, six steps that turn a product photo into a 3D model scaled to its listed dimensions",
     imageLabel: "PreviewAR",
     venue: "UIST '26 Adjunct",
     authors: [
@@ -197,7 +201,7 @@ const publications: Publication[] = [
     imageSize: [2400, 1800],
     thumb: translateThumb,
     thumbAlt:
-      "TranslateAR examples: a cereal box, a stop sign and an “OPEN” neon sign, each shown again with its text translated into Korean in the same style, down to the sign's neon glow",
+      "TranslateAR summary figure: a handwritten note, a cereal box, a stop sign, a neon storefront sign and an event poster, each above its translation (the note into Spanish, the rest into Korean), which keeps details like the handwriting and the neon glow; below, the steps from selecting the text on a mint tin to a translated label that stays aligned with it in AR",
     imageLabel: "TranslateAR",
     venue: "UIST '26 Adjunct",
     authors: [
@@ -231,7 +235,7 @@ const publications: Publication[] = [
     imageSize: [2400, 1800],
     thumb: targetedThumb,
     thumbAlt:
-      "Targeted Interaction Agents figure: an LLM agent reasons, uses tools and observes until it has enough evidence, finding that two links lead to /pricing and /careers, and a link-purpose rubric marks a WCAG 2.4.4 failure: same link name, different destinations",
+      "Targeted Interaction Agents summary figure: two links named “details” pass an automated name check, then an LLM agent follows them to /pricing and /careers, and a rubric marks a WCAG 2.4.4 failure; on 770 ACT test cases, the system detected 96 of 98 failures that needed human judgment, with 99.1% recall, 91.2% precision and the highest F1 score (0.950) of eight systems",
     imageLabel: "Web Accessibility Agents",
     venue: "UIST '26 Adjunct",
     authors: [
@@ -266,7 +270,7 @@ const publications: Publication[] = [
     imageSize: [1800, 1800],
     thumb: sonoThumb,
     thumbAlt:
-      "SonoCraftAR examples: sound-reactive AR graphics beside a smart speaker, made from prompts such as “A cute arrow that changes in size”, “A pulse resembling a wifi signal” and “A purple music disc”",
+      "SonoCraftAR summary figure: a Deaf or hard of hearing user describes a sound-reactive AR interface, LLM agents generate its code while signal processing extracts sound features, and the interface reacts to sound; below, the agent pipeline from the prompt “wave” to a generated visualization, and eight AR visualizations beside a speaker, made from prompts such as “A cute arrow that changes in size” and “A purple music disc”",
     venue: "ISMAR '25 Workshop",
     authors: [
       { name: "Davin Win Kyi", emphasis: true, coFirst: true },
@@ -307,7 +311,7 @@ const publications: Publication[] = [
     imageSize: [2880, 1620],
     thumb: taskThumb,
     thumbAlt:
-      "TaskAudit examples of accessibility errors found with a screen reader: a button that swaps two stations never receives focus, double-tapping a destination field doesn't activate it, and a search button is announced as “Explore”",
+      "TaskAudit summary figure: a task generator turns a screenshot into tasks, which a task executor carries out through a screen reader on an Android emulator before an accessibility analyzer reviews them; beside it, five errors found this way, such as a button that never receives focus and a search button announced as “Explore”; across 54 screens in 14 mobile apps, TaskAudit detected 48 of 78 known accessibility errors",
     venue: "CHI '26",
     authors: [
       { name: "Mingyuan Zhong" },
@@ -390,18 +394,20 @@ function Publications() {
                 onClick={() => setViewing(p)}
                 onPointerEnter={() => p.image && preload(p.image)}
                 onFocus={() => p.image && preload(p.image)}
-                className="group relative block aspect-[2/1] w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-white shadow-soft"
+                className="group relative block aspect-4/3 w-full cursor-zoom-in overflow-hidden rounded-xl border border-border bg-white shadow-soft"
               >
                 {/* The first two rows can be on screen when the page opens, so they aren't
-                    lazy-loaded. */}
+                    lazy-loaded. The whole picture shows: one of another shape gets white space
+                    around it, which blends in, since the figures are on white. The width and
+                    height only give its shape. */}
                 <img
                   src={p.thumb}
                   alt={p.thumbAlt ?? ""}
                   loading={i < 4 ? "eager" : "lazy"}
                   decoding="async"
-                  width={1000}
-                  height={500}
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+                  width={(p.thumbSize ?? p.imageSize)?.[0]}
+                  height={(p.thumbSize ?? p.imageSize)?.[1]}
+                  className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
                 {/* Shown on hover and keyboard focus, and always on touch screens. */}
                 <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100">
@@ -410,7 +416,7 @@ function Publications() {
                 <span className="sr-only">View the full figure</span>
               </button>
             ) : (
-              <div className="flex aspect-[2/1] items-center justify-center rounded-xl border border-border bg-secondary/40 p-4 shadow-soft">
+              <div className="flex aspect-4/3 items-center justify-center rounded-xl border border-border bg-secondary/40 p-4 shadow-soft">
                 <span
                   aria-hidden="true"
                   className="max-w-sm px-6 text-center text-2xl font-semibold tracking-tight text-muted-foreground"
