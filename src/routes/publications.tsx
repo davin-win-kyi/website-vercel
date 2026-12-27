@@ -63,7 +63,7 @@ const publications: Publication[] = [
     imageSize: [2400, 1800],
     thumb: pageAssistThumb,
     thumbAlt:
-      "PageAssist summary figure: a person finds a cluttered Canva tutorial hard to follow and asks in chat for a clean reading view, then for a step-by-step guide that reads like a book; PageAssist saves these preferences apart from each page's steps, so the guide's layout is reused with new steps for a Kargo job application, and a new form question is added to a progress tracker while unrelated changes like ads are ignored",
+      "PageAssist summary figure: a person finds a cluttered Canva tutorial hard to follow and, in chat, creates a clean reading view, then refines it into a step-by-step guide that reads like a book; PageAssist saves these preferences apart from each page's steps, so the guide's layout is reused with new steps for a Kargo job application, and a new form question is added to a progress tracker while unrelated changes like ads are ignored",
     imageLabel: "PageAssist",
     venue: "IUI '27 · In submission",
     authors: [
