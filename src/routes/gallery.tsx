@@ -205,6 +205,8 @@ const SHUFFLE_SCRIPT = `(() => {
 
 const thumbSrc = (p: Photo) => thumbs[`/src/assets/gallery/thumb/${p.id}.jpg`];
 const fullSrc = (p: Photo) => fulls[`/src/assets/gallery/full/${p.id}.jpg`];
+// The full-size image's width and height: the preview's, unless the preview is a crop of it.
+const fullSize = (p: Photo): [number, number] => p.full ?? [p.width, p.height];
 
 // Structured data: this page is a gallery of photos of Davin Win Kyi, listing every photo in the
 // photo list in both of its sizes (the preview on the page, the full size in the viewer), each with
@@ -457,6 +459,8 @@ function Gallery() {
   }, [current, order]);
 
   const photo = current === null ? null : order[current];
+  // The viewer shows the whole photo, so it takes the full-size image's shape.
+  const [fullWidth, fullHeight] = photo ? fullSize(photo) : [0, 0];
 
   return (
     <div className="mx-auto max-w-5xl px-5 py-16 md:py-20">
@@ -558,12 +562,12 @@ function Gallery() {
             <img
               src={fullSrc(photo)}
               alt={photo.alt}
-              width={photo.width}
-              height={photo.height}
+              width={fullWidth}
+              height={fullHeight}
               className="h-auto object-contain sm:rounded-lg"
               style={{
-                width: `min(100%, calc((100dvh - 11rem) * ${photo.width / photo.height}))`,
-                aspectRatio: `${photo.width} / ${photo.height}`,
+                width: `min(100%, calc((100dvh - 11rem) * ${fullWidth / fullHeight}))`,
+                aspectRatio: `${fullWidth} / ${fullHeight}`,
               }}
             />
             <p className="px-4 text-center text-sm text-white/80" aria-live="polite">

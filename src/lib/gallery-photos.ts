@@ -15,13 +15,16 @@ export type Photo = {
   set?: string;
   width: number;
   height: number;
+  full?: [number, number];
   caption: string;
   alt: string;
 };
 
 // Shown in a new random order on every visit: the `top` photos first, then the other group
 // photos, then the rest. `id` names the image files in src/assets/gallery; width and height are
-// the preview image's size.
+// the preview image's size. `full` is the full-size image's width and height, given only when the
+// preview is a crop of the photo to a wider shape, because a very tall photo would be a thin
+// strip on its row. The viewer still shows the whole photo.
 export const photos: Photo[] = [
   { id: "night-market-red-carpet", group: true, width: 800, height: 787, caption: "Night market, full stomachs.", alt: "Davin Win Kyi and two friends standing on a red carpet in front of a tall glowing sign at a night market" },
   { id: "peace-sign-selfie", group: true, width: 597, height: 800, caption: "Two grins, one peace sign.", alt: "Davin Win Kyi and a friend grinning in a selfie, one flashing a peace sign, beside an orange wall" },
@@ -81,5 +84,5 @@ export const photos: Photo[] = [
   { id: "wink-office-selfie", width: 800, height: 740, caption: "Caught mid-wink.", alt: "Selfie of a person in a navy T-shirt winking and laughing in an office with tall windows and a computer monitor" },
   { id: "beyonce-research-story", width: 523, height: 800, caption: "Research, with a soundtrack.", alt: "Selfie of a person in a black T-shirt with a deadpan look, under the caption \"7 hrs of Beyonce. I love research lol\" and a skull emoji" },
   { id: "snowball-throw", top: 3, width: 594, height: 800, caption: "Snowball, locked and loaded.", alt: "A person in a white puffer jacket smiling and holding up a snowball, ready to throw, on a snowy street lined with trees and houses" },
-  { id: "christmas-tree-lobby", top: 3, width: 368, height: 800, caption: "Holiday spirit, fully lit.", alt: "A person in a navy quilted jacket standing with hands in pockets in front of a tall decorated Christmas tree in a bright lobby with wooden floors" },
+  { id: "christmas-tree-lobby", top: 3, width: 496, height: 800, full: [737, 1600], caption: "Holiday spirit, fully lit.", alt: "A person in a navy quilted jacket standing with hands in pockets in front of a tall decorated Christmas tree in a bright lobby with wooden floors" },
 ];
