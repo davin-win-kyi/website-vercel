@@ -80,10 +80,10 @@ function Index() {
           </h1>
 
           <p className="mt-5 max-w-sm text-base leading-relaxed text-muted-foreground">
-            I'm a Graduate student at the University of Washington where my
-            research lies in the application of machine learning and artificial
-            intelligence into the space of augmented reality, accessibility,
-            and other fields.
+            I'm an applied AI and HCI researcher with a M.S. in Computer Science
+            from the University of Washington. I do research involving the
+            hyperpersonalization of modern interfaces such as wearable interfaces
+            (e.g., AR), web interfaces and robotics.
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
