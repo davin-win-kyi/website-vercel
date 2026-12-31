@@ -1,5 +1,7 @@
+import { useEffect, useState } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
+  ArrowDown,
   ArrowRight,
   ExternalLink,
   FileText,
@@ -46,16 +48,20 @@ function Index() {
     <>
       <Introduction />
       <SelectedResearch />
+      <ScrollHint />
     </>
   );
 }
 
-// The greeting, portrait and introduction, filling the first screen.
+// The greeting, portrait and introduction, filling the first screen. From md it's 11rem shorter
+// than the screen, so on laptops and desktops the Selected research heading and the top of its
+// cards show below it without scrolling. (Where the introduction is taller than the screen, as on
+// phones and tablets, ScrollHint points to them instead.)
 function Introduction() {
   const { displayed, done } = useTypewriter(GREETING, 80);
 
   return (
-    <section className="flex min-h-[calc(100vh-57px)] items-center md:min-h-screen">
+    <section className="flex min-h-[calc(100vh-57px)] items-center md:min-h-[calc(100vh-11rem)]">
       {/* From lg the photo and the text sit side by side, centred as a pair. The text column is
           capped at about the greeting's width (27rem), so no empty space at its end pulls the
           pair off-centre. (If the greeting gets bigger, this cap needs to grow with it.) */}
@@ -180,8 +186,10 @@ function SelectedResearch() {
       className="mx-auto w-full max-w-5xl px-5 pb-20 md:pb-28"
     >
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        {/* tabIndex lets ScrollHint move keyboard focus here. */}
         <h2
           id="selected-research"
+          tabIndex={-1}
           className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
         >
           Selected research
@@ -237,6 +245,49 @@ function ResearchCard({ paper: p }: { paper: Publication }) {
         {" "}
         (opens the {first.label} for {p.title})
       </span>
+    </a>
+  );
+}
+
+// A round arrow button to Selected research at the bottom right of the screen, shown only at the
+// top of the page while the section's heading is out of sight (on phones and tablets, where the
+// introduction fills the screen). It fades out as soon as the page is scrolled. It's small and in
+// the corner so it stays clear of the introduction's buttons and links, which line up on the left.
+function ScrollHint() {
+  const [show, setShow] = useState(false);
+
+  useEffect(() => {
+    const heading = document.getElementById("selected-research");
+    if (!heading) return;
+    const update = () =>
+      setShow(window.scrollY < 40 && heading.getBoundingClientRect().bottom > window.innerHeight);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
+
+  return (
+    <a
+      href="#selected-research"
+      aria-label="Scroll to Selected research"
+      title="Selected research"
+      // While hidden it can't be reached or clicked.
+      inert={!show}
+      onClick={(e) => {
+        const heading = document.getElementById("selected-research");
+        if (!heading) return;
+        e.preventDefault();
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        heading.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+        heading.focus({ preventScroll: true });
+      }}
+      className={`fixed right-4 bottom-4 z-30 inline-flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card/95 text-foreground shadow-soft backdrop-blur transition-opacity duration-300 ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
+    >
+      <ArrowDown className="h-4 w-4 animate-bounce motion-reduce:animate-none" aria-hidden />
     </a>
   );
 }
