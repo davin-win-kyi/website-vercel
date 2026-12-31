@@ -87,6 +87,8 @@ const LICENSE = {
   acquireLicensePage: `${SITE}/contact`,
 };
 const CREATOR = { "@type": "Person", "@id": PERSON_ID, name: "Davin Win Kyi" };
+// The papers the homepage shows under "Selected research", in order, by how their titles start.
+const SELECTED_RESEARCH = ["PreviewAR", "SonoCraftAR"];
 
 if (!existsSync(join(DIST, "index.html"))) {
   throw new Error("There's no build to check: run `npm test`, which builds the site first.");
@@ -277,6 +279,36 @@ describe("the homepage", () => {
   test("links to the profiles with ordinary links", () => {
     const links = tags(pageAt("/").body, "a").map((a) => a.href);
     for (const profile of [LINKEDIN, GITHUB, SCHOLAR]) assert.ok(links.includes(profile), profile);
+  });
+
+  test("shows the selected research as cards: the papers' figures, opening the papers", () => {
+    const section =
+      /<section[^>]*aria-labelledby="selected-research"[^>]*>([\s\S]*?)<\/section>/.exec(
+        pageAt("/").body,
+      )?.[1];
+    assert.ok(section, "no Selected research section");
+    // The same figures as the publications page shows for these papers, in order.
+    const figures = tags(section, "img");
+    const onPublications = tags(pageAt("/publications").body, "img");
+    assert.deepEqual(
+      figures.map((img) => img.alt.split(" ")[0]),
+      SELECTED_RESEARCH,
+    );
+    for (const img of figures) {
+      assert.ok(
+        onPublications.some((figure) => figure.src === img.src && figure.alt === img.alt),
+        `${img.src}: not a figure on the publications page`,
+      );
+      assert.ok(img.width && img.height, `${img.src} has no width and height`);
+      assert.ok(isBuilt(img.src), `${img.src} isn't in the build`);
+      assert.ok(sitemapImages("/").includes(SITE + img.src), `${img.src} isn't in the sitemap`);
+    }
+    // Each card opens its paper's PDF, from this site.
+    const papers = tags(section, "a")
+      .map((a) => a.href)
+      .filter((href) => href.endsWith(".pdf"));
+    assert.equal(papers.length, SELECTED_RESEARCH.length);
+    for (const href of papers) assert.ok(isBuilt(href), `${href} isn't in the build`);
   });
 });
 

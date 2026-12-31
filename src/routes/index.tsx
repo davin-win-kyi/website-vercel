@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
+  ExternalLink,
   FileText,
   GraduationCap,
   Github,
@@ -10,6 +11,7 @@ import {
 import profilePhoto from "@/assets/davin-win-kyi.jpg";
 import { StructuredData } from "@/components/StructuredData";
 import { CV_URL, PROFILES, RESUME_URL } from "@/lib/links";
+import { type Publication, publications } from "@/lib/publications";
 import { type PageInfo, pageHead } from "@/lib/seo";
 import { FULL_NAME, HOME_PORTRAIT_ALT } from "@/lib/site";
 import { useTypewriter } from "@/hooks/useTypewriter";
@@ -33,7 +35,23 @@ export const Route = createFileRoute("/")({
 // The full name sits right beside the portrait, which helps Google connect the photo to it.
 const GREETING = "Hi there! I'm Davin Win Kyi";
 
+// The papers under "Selected research", in this order: each is the paper in the publications list
+// whose title starts with this name, so its card shows the same figure and opens the same paper.
+const SELECTED_RESEARCH = ["PreviewAR", "SonoCraftAR"].flatMap((name) =>
+  publications.filter((p) => p.title.startsWith(`${name}:`)),
+);
+
 function Index() {
+  return (
+    <>
+      <Introduction />
+      <SelectedResearch />
+    </>
+  );
+}
+
+// The greeting, portrait and introduction, filling the first screen.
+function Introduction() {
   const { displayed, done } = useTypewriter(GREETING, 80);
 
   return (
@@ -150,5 +168,75 @@ function Index() {
       </div>
       <StructuredData type="ProfilePage" page={PAGE} mainImage={PAGE.image} properties={PROFILE} />
     </section>
+  );
+}
+
+// Below the introduction: a few papers, each as a card with its summary figure, and a link to the
+// rest.
+function SelectedResearch() {
+  return (
+    <section
+      aria-labelledby="selected-research"
+      className="mx-auto w-full max-w-5xl px-5 pb-20 md:pb-28"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+        <h2
+          id="selected-research"
+          className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl"
+        >
+          Selected research
+        </h2>
+        <Link
+          to="/publications"
+          className="inline-flex items-center gap-1.5 text-sm font-semibold text-muted-foreground transition-colors hover:text-primary"
+        >
+          All publications
+          <ArrowRight className="h-4 w-4" />
+        </Link>
+      </div>
+
+      <ul className="mt-8 grid gap-8 md:grid-cols-2">
+        {SELECTED_RESEARCH.map((p) => (
+          <li key={p.title}>
+            <ResearchCard paper={p} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+// A paper's summary figure, whole, on white like the paper's own pages. It opens the paper's first
+// link (its PDF), as the cards on the projects page do. Its title is there for screen readers.
+function ResearchCard({ paper: p }: { paper: Publication }) {
+  const first = p.links[0];
+  const box =
+    "group relative block aspect-4/3 w-full overflow-hidden rounded-xl border border-border bg-white shadow-soft";
+  const figure = (
+    // The width and height only give its shape.
+    <img
+      src={p.thumb}
+      alt={p.thumbAlt ?? ""}
+      loading="lazy"
+      decoding="async"
+      width={p.imageSize?.[0]}
+      height={p.imageSize?.[1]}
+      className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03] motion-reduce:transition-none motion-reduce:group-hover:scale-100"
+    />
+  );
+  if (!first) return <div className={box}>{figure}</div>;
+
+  return (
+    <a href={first.href} target="_blank" rel="noopener noreferrer" className={box}>
+      {figure}
+      {/* Shown on hover and keyboard focus, and always on touch screens. */}
+      <span className="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex h-8 w-8 items-center justify-center rounded-full bg-black/60 text-white opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100 pointer-coarse:opacity-100">
+        <ExternalLink className="h-4 w-4" aria-hidden />
+      </span>
+      <span className="sr-only">
+        {" "}
+        (opens the {first.label} for {p.title})
+      </span>
+    </a>
   );
 }
