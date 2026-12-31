@@ -53,15 +53,16 @@ function Index() {
   );
 }
 
-// The greeting, portrait and introduction, filling the first screen. From md it's 11rem shorter
+// The greeting, portrait and introduction, filling the first screen. From md it's 8rem shorter
 // than the screen, so on laptops and desktops the Selected research heading and the top of its
-// cards show below it without scrolling. (Where the introduction is taller than the screen, as on
-// phones and tablets, ScrollHint points to them instead.)
+// cards show below it without scrolling. Its 3rem top padding (from md) sets the introduction, and
+// everything below it, a little lower down the page. (Where the introduction is taller than the
+// screen, as on phones and tablets, ScrollHint points to Selected research instead.)
 function Introduction() {
   const { displayed, done } = useTypewriter(GREETING, 80);
 
   return (
-    <section className="flex min-h-[calc(100vh-57px)] items-center md:min-h-[calc(100vh-11rem)]">
+    <section className="flex min-h-[calc(100vh-57px)] items-center md:min-h-[calc(100vh-8rem)] md:pt-12">
       {/* From lg the photo and the text sit side by side, centred as a pair. The text column is
           capped at about the greeting's width (27rem), so no empty space at its end pulls the
           pair off-centre. (If the greeting gets bigger, this cap needs to grow with it.) */}
